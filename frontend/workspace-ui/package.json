@@ -1,0 +1,20 @@
+{
+  "name": "platform-workspace-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.0",
+    "element-plus": "^2.11.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "playwright": "^1.64.1",
+    "vite": "^7.2.0"
+  }
+}

@@ -1,0 +1,38 @@
+.rp-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.rp-tools input{width:300px}.rp-tools select{width:140px}.rp-stats{display:flex;gap:14px;margin-bottom:16px}.rp-stats button{background:white;text-align:left;min-width:180px;padding:15px 20px}.rp-stats b{display:block;font-size:26px;margin-bottom:4px}.rp-stats .selected{border-color:#1765e8;background:#edf4ff}.rp-table{border:1px solid #dce5f3;border-radius:12px;overflow:hidden;background:white}.rp-scroll{overflow:auto}.rp-scroll table{width:100%;min-width:940px;border-collapse:collapse;table-layout:fixed}.rp-scroll th,.rp-scroll td{padding:14px 16px;text-align:left;border-bottom:1px solid #e5ebf4;vertical-align:top;overflow-wrap:anywhere}.rp-scroll th{background:#f5f8fc;color:#7486a3;font-size:13px;position:sticky;top:0}.rp-scroll th:nth-child(1){width:20%}.rp-scroll th:nth-child(3){width:23%}.rp-scroll th:last-child{width:190px}.rp-scroll small{display:block;color:#7b8ba6;margin-top:6px}.rp-actions{display:flex;gap:8px;flex-wrap:wrap}.rp-actions .link{padding:0;border:0;background:none;color:#1765e8}.rp-state{font-size:13px;white-space:nowrap}.rp-state.active{color:#1765e8}.rp-state.completed{color:#07844f}.rp-state.pending{color:#a66b09}.rp-modal .dialog{max-height:90vh;overflow:auto}.rp-modal textarea{min-height:90px}.rp-drawer{justify-content:flex-end!important;align-items:stretch!important;padding:0!important}.rp-drawer .dialog{width:min(560px,100vw);height:100dvh;max-height:100dvh;border-radius:0;display:flex;flex-direction:column;margin:0}.rp-detail{padding:20px;overflow:auto;flex:1}.rp-drawer header,.rp-drawer footer{flex-shrink:0}.rp-text{white-space:pre-wrap;overflow-wrap:anywhere}.rp-timeline{border-left:2px solid #dce8fc;margin:24px 8px;padding-left:20px}.rp-timeline article{position:relative;background:#f6f9ff;padding:14px;margin-bottom:18px;border-radius:8px}.rp-timeline article:before{content:'';position:absolute;left:-27px;top:20px;width:10px;height:10px;border-radius:50%;background:#1765e8}.rp-timeline time{color:#7486a3;font-size:13px}.rp-timeline h4{margin:10px 0}.rp-timeline p{margin-bottom:0}@media(max-width:640px){.rp-tools input{width:100%}.rp-stats button{min-width:0;flex:1}.rp-modal .formGrid{grid-template-columns:1fr}.rp-modal .dialog{width:100%;max-height:95dvh}.rp-drawer .dialog{max-height:100dvh}.rp-tools button,.rp-tools select{min-height:40px}}
+/* Project layout: tabs and filters form one aligned toolbar. */
+#projects .rp-tools{justify-content:space-between;gap:16px;margin-bottom:18px;border-bottom:1px solid #dce5f3;padding-bottom:12px}
+#projects .rp-tabs{display:flex;gap:8px;align-self:stretch}
+#projects .rp-tabs button{border:0;background:transparent;color:#64758c;border-radius:6px;padding:10px 14px;font-weight:600;white-space:nowrap}
+#projects .rp-tabs button.selected{background:#e8f0ff;color:#1765e8}
+#projects .rp-tabs span{display:inline-block;margin-left:5px;padding:0 6px;border-radius:10px;background:#edf1f7;font-size:12px}
+#projects .rp-tabs .selected span{background:#d5e5ff}
+#projects .rp-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#projects .rp-filters input{width:290px}#projects .rp-filters select{width:130px}
+#projects .rp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+#projects .rp-stats:empty{display:none}
+#projects .rp-stats button{min-width:0;display:flex;align-items:center;gap:16px;padding:14px 20px;color:#64758c;border-radius:10px}
+#projects .rp-stats b{margin:0;font-size:26px;color:#22334f;line-height:1.4}
+#projects .rp-stats .selected{box-shadow:inset 3px 0 #1765e8}
+#projects .rp-actions{display:grid;grid-template-columns:repeat(2,max-content);column-gap:10px;row-gap:8px;align-items:center}
+#projects .rp-actions .link{font-size:13px;white-space:nowrap;line-height:20px}
+#projects .rp-state{display:inline-block;padding:2px 8px;border-radius:5px;background:#f3f5f8}
+#projects .rp-state.active{background:#edf4ff!important}#projects .rp-state.completed{background:#eaf7ef}
+#projects .rp-state.pending{background:#fff5e4}
+.rp-modal .dialog{overflow:hidden;width:720px}
+.rp-modal .dialog header{padding:18px 24px;flex-shrink:0}
+.rp-modal .dialog header h2{font-size:20px}
+.rp-modal .dialog form{display:flex;flex-direction:column;overflow:hidden;padding:0;min-height:0}
+.rp-modal .rp-form-body{overflow:auto;padding:22px 24px;min-height:0}
+.rp-modal .formGrid{gap:16px 20px}
+.rp-modal .formGrid textarea{height:100px;min-height:80px}
+.rp-modal .formGrid textarea[name=content]{height:140px}
+.rp-modal .formGrid .error{margin:0}
+.rp-modal .formGrid .error:empty{display:none}
+.rp-modal .dialog footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0;padding:16px 24px;border-top:1px solid #e4eaf3;background:white;flex-shrink:0}
+.rp-modal .dialog footer button{min-width:104px;height:42px;padding:9px 18px;margin:0;white-space:nowrap}
+.rp-modal.rp-drawer .dialog{width:min(580px,100vw)}
+.rp-drawer .rp-detail{padding:22px 24px;min-height:0}
+.rp-drawer .dialog footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.rp-drawer .dialog footer:empty{display:none}
+@media(max-width:1100px){#projects .rp-filters{flex:1}#projects .rp-filters input{flex:1;min-width:180px}}
+@media(max-width:640px){#projects .rp-tools{gap:12px}#projects .rp-tabs{width:100%}#projects .rp-tabs button{flex:1;padding:10px 6px}#projects .rp-filters{width:100%}#projects .rp-filters input{flex-basis:100%;width:100%}#projects .rp-filters select{flex:1}#projects .rp-stats{gap:10px}#projects .rp-stats button{padding:12px;gap:10px}.rp-modal .dialog header{padding:16px}.rp-modal .rp-form-body,.rp-drawer .rp-detail{padding:16px}.rp-modal .dialog footer{padding:14px 16px;gap:10px}.rp-modal .dialog footer button{flex:1;min-width:0}.rp-modal .dialog{max-height:92dvh}.rp-modal.rp-drawer .dialog{max-height:100dvh}}

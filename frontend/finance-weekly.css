@@ -1,0 +1,17 @@
+.weekly-tabs{display:flex;gap:24px;border-bottom:1px solid #e1e8f2;margin-bottom:20px}
+.weekly-tabs button{border:0;border-radius:0;background:transparent;padding:12px 6px;color:#77869c;border-bottom:3px solid transparent;font-weight:600}
+.weekly-tabs button.active{color:#2166d1;border-bottom-color:#2166d1}
+:is(#weeklySection,.vue-weekly) [data-range]{white-space:nowrap;color:#53637d}
+:is(#weeklySection,.vue-weekly) .task-filters select{width:132px}
+:is(#weeklySection,.vue-weekly) table{width:100%;table-layout:fixed}
+:is(#weeklySection,.vue-weekly) th,:is(#weeklySection,.vue-weekly) td{border-right:1px solid #e7edf5}
+:is(#weeklySection,.vue-weekly) th:last-child,:is(#weeklySection,.vue-weekly) td:last-child{border-right:0}
+:is(#weeklySection,.vue-weekly) .task-row td{white-space:pre-wrap;overflow-wrap:anywhere;vertical-align:top;overflow:visible;text-overflow:clip;max-height:none}
+:is(#weeklySection,.vue-weekly) th:nth-child(1){width:64px}
+:is(#weeklySection,.vue-weekly) th:nth-child(2):not(:last-child){width:22%}
+:is(#weeklySection,.vue-weekly) th:nth-child(3){width:32%}
+:is(#weeklySection,.vue-weekly) th:nth-child(4){width:14%}
+:is(#weeklySection,.vue-weekly) .task-row-actions [data-delete]{color:#d43838}
+.weekly-complete{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.weekly-complete input{width:16px;height:16px;margin:3px 0;accent-color:#2166d1}
+@media(max-width:700px){:is(#weeklySection,.vue-weekly) table:has(th:nth-child(4)){min-width:720px}}

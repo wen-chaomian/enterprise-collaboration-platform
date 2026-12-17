@@ -1,0 +1,2 @@
+export const labels={red:'红旗',yellow:'黄旗',green:'绿旗',purple:'紫旗'},colors={red:'#dc3545',yellow:'#c79b00',green:'#299744',purple:'#9345c8'};
+export const icon=color=>labels[color]?`<svg class="order-flag" width="15" height="16" viewBox="0 0 16 18" role="img" aria-label="${labels[color]}"><title>${labels[color]}</title><path fill="${colors[color]}" d="M2 1h1v16H2zM3 2c4-3 7 3 11 0v9c-4 3-7-3-11 0z"/></svg>`:'';

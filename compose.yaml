@@ -1,0 +1,26 @@
+name: after-sales-local
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:5432:5432"
+    secrets:
+      - pg_password
+    volumes:
+      - pg18data:/var/lib/postgresql
+      - ./backend/deploy/01-create-database.sql:/docker-entrypoint-initdb.d/01-create-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+secrets:
+  pg_password:
+    file: ./.local/pg_password
+volumes:
+  pg18data:

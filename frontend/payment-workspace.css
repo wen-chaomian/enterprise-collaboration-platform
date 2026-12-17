@@ -1,0 +1,105 @@
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#22334f;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #d7e1ef;border-radius:8px;background:white;color:#2264bf;padding:9px 14px}button:disabled{opacity:.45;cursor:default}.primary{background:#1966e6;color:white;border-color:#1966e6}input,select,textarea{width:100%;border:1px solid #d5dfed;border-radius:8px;padding:10px;background:white;color:inherit;min-height:42px}input:focus,select:focus,textarea:focus{outline:2px solid #4386ec}textarea{min-height:85px;resize:vertical}[hidden]{display:none!important}h1{font-size:28px}h2{font-size:21px;margin:0}h3{font-size:16px}small{display:block;color:#8090a8;margin-top:4px}aside{position:fixed;width:220px;inset:0 auto 0 0;background:white;border-right:1px solid #e0e7f0;padding:28px 18px;display:flex;flex-direction:column}#brand{font-size:22px;font-weight:750;margin-bottom:45px}nav button{display:block;width:100%;margin:8px 0;text-align:left;border:0;color:#526680;background:none}.active{background:#eaf2ff!important;color:#1261d8!important}aside footer{margin-top:auto}main{margin-left:220px;padding:28px 32px}.collapsed aside{width:95px;padding:20px 8px}.collapsed #brand{font-size:15px}.collapsed main{margin-left:95px}.collapsed nav button{padding:10px 4px;font-size:12px}.top,.title,.unitTitle{display:flex;align-items:center;justify-content:space-between;gap:16px}.title{margin:18px 0}#summary{display:flex;gap:12px;margin:22px 0}.card{flex:1;text-align:left;padding:18px;color:#64758c}.card b{display:block;font-size:27px;color:#22334f;margin-bottom:8px}.panel{background:white;border:1px solid #e0e7f0;border-radius:14px;overflow:hidden}.filters{display:flex;flex-wrap:wrap;gap:12px;padding:20px}.filters input{width:170px}.filters #search{width:260px}.filters select{width:150px}.tableScroll{overflow-x:auto}table{border-collapse:collapse;min-width:1050px;width:100%}th,td{padding:15px 16px;text-align:left;border-bottom:1px solid #edf0f6;vertical-align:top}th{color:#7889a2;font-size:12px;background:#f7f9fc;white-space:nowrap}td small{max-width:240px;white-space:pre-wrap}.actions{position:sticky;right:0;background:white;min-width:150px;box-shadow:-4px 0 8px #25355005}.actions button{display:block;border:0;padding:2px 0;background:none}.danger{color:#c44141!important}.pill{display:inline-block;white-space:nowrap;font-size:12px;padding:4px 8px;border-radius:8px;background:#edf3ff;color:#2566bd}.paid{background:#e6f7ef;color:#21845a}.rejected,.returned{background:#fff0e7;color:#b36b1e}.pager{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px}.empty{padding:40px;text-align:center;color:#8290a6}#unitTabs{display:flex;gap:10px;margin-bottom:20px}#unitList{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}article{background:white;border:1px solid #dfe7f1;border-radius:12px;padding:20px}.account{padding:12px 0;border-bottom:1px solid #eef2f8;overflow-wrap:anywhere}.account button{margin:4px 0}.modal{position:fixed;inset:0;background:#192f5266;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}.dialog{width:760px;max-width:100%;max-height:90vh;background:white;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.dialog header{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid #e4eaf3}.dialog form{overflow:auto;padding:24px}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.formGrid label{display:grid;gap:8px;align-content:start}.wide{grid-column:1/-1}.dialog footer{display:flex;justify-content:flex-end;margin-top:20px}.error{color:#c73b34;white-space:pre-wrap}dl{display:grid;grid-template-columns:140px 1fr;gap:12px}dt{color:#7a8ca4}dd{margin:0;overflow-wrap:anywhere}@media(max-width:800px){aside{width:100px;padding:15px 8px}#brand{font-size:16px}main{margin-left:100px;padding:16px}.formGrid{grid-template-columns:1fr}#summary{flex-wrap:wrap}.card{min-width:100px}.filters input{width:140px}}
+
+#workspace .payment-account{margin-top:0;padding:20px 0 0;border-top:1px solid #e2e8f0}.payment-account-row{display:flex;align-items:center;gap:9px}.payment-avatar{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;color:#2563eb;background:#edf3ff}.payment-account-name{min-width:0;flex:1}.payment-account-name b{overflow-wrap:anywhere}.payment-account-name small{font-size:12px}#logout{border:0;background:transparent;color:#687a90;padding:5px;font-size:13px}.payment-account>.account-password-button{display:block;margin-left:43px;margin-top:8px}.collapsed .payment-account-row{flex-wrap:wrap;justify-content:center}.collapsed .payment-account-name{flex-basis:100%;text-align:center}.collapsed .payment-account>.account-password-button{margin-left:0;width:100%;text-align:center}.collapsed .update-log-entry button{justify-content:center;padding:10px 4px}.collapsed .update-log-label{display:none}.collapsed .update-log-dot{position:absolute;top:6px;right:5px}.update-log-body .update-log-item{border-radius:0;box-shadow:none;background:transparent}.update-log-body .update-log-item p{margin:0}
+
+#brand{display:flex;align-items:center;gap:12px;font-size:20px;line-height:1.4;font-weight:700}.payment-brand-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:#1966e6;color:#fff;font-size:24px;font-weight:700}.payment-brand-copy{min-width:0}.payment-brand-copy b{display:block;color:#18243a;white-space:nowrap}.payment-brand-copy small{font-size:13px;font-weight:400;line-height:1.5;margin-top:4px;color:#8090a8;white-space:nowrap}.collapsed #brand{justify-content:center}.collapsed .payment-brand-copy{display:none}@media(max-width:800px){#brand{justify-content:center}.payment-brand-copy{display:none}}
+
+.payment-action-badge{display:inline-block;margin-left:7px;padding:1px 5px;border-radius:4px;background:#fff0e7;color:#c34d20;font-size:12px;font-weight:600;white-space:nowrap}
+
+/* Shared list owns horizontal scrolling and the docked pager. */
+#paymentSection .tableScroll{overflow:visible;min-width:0}
+
+.payment-time,.payment-time .platform-cell-preview{white-space:nowrap!important;overflow-wrap:normal;word-break:normal}
+
+.payment-action-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:0}.payment-action-row button{flex:none;text-align:left}
+
+/* Match the customer-service repair list typography. */
+#paymentSection .panel{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:15px;font-weight:400}
+#paymentSection th{font-size:12px;font-weight:700}
+#paymentSection td{font-size:15px;font-weight:400}
+#paymentSection td b{font-weight:700}
+#paymentSection td small,#paymentSection .pill,#paymentSection .payment-action-badge{font-size:12px}
+#paymentSection .actions button{font-size:15px;font-weight:400}
+#paymentSection .pager{font-size:13px}
+
+#paymentSection .payment-text .platform-cell-preview{white-space:pre-wrap!important}
+
+.payment-date-filter{display:flex;align-items:center;gap:8px}.payment-date-filter label{white-space:nowrap;color:#64758c;font-size:13px}.payment-date-filter button{flex:none}.filters{align-items:center}
+
+/* Compact filters matching the offline-order toolbar. */
+#paymentSection .filters{gap:10px;padding:16px 18px}
+#paymentSection .filters select,#paymentSection .filters input{height:42px;min-height:42px;font-size:13px;border-radius:10px}
+#paymentSection .filters select{width:142px;max-width:175px;padding:0 28px 0 11px}
+#paymentSection .filters #supplierFilter,#paymentSection .filters #payerFilter{width:150px}
+#paymentSection .filters #search{width:240px;padding:0 13px}
+#paymentSection .payment-date-filter{gap:6px}
+#paymentSection .payment-date-filter button{font-size:13px;padding:8px}
+
+#paymentSection #saveFilters{height:42px;font-size:13px;margin-left:auto;flex:none}
+.saved-filters{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 16px;align-items:flex-start}
+.saved-filter{position:relative;display:inline-flex;border:1px solid #d7e1ef;border-radius:7px;background:#fff;max-width:100%}
+.saved-filter>button:first-child{border:0;background:transparent;padding:8px 24px 8px 10px;font-size:13px;overflow-wrap:anywhere;text-align:left}
+.saved-filter .saved-filter-delete{position:absolute;top:0;right:0;border:0;background:transparent;padding:0;width:20px;height:20px;line-height:20px;font-size:14px;color:#8390a4}
+.saved-filter .saved-filter-delete:hover{color:#c44141}
+#dialogBody textarea[name="applicationNote"]{min-height:42px;height:42px}
+
+#unitList{display:block;min-width:0}
+.unit-filters{padding:16px 18px;border-bottom:1px solid #edf0f6}
+.unit-filters select{width:190px;height:42px;font-size:13px}
+#unitTabs button.active{background:#1966e6!important;color:#fff!important;border-color:#1966e6}
+#unitList td{overflow-wrap:anywhere}
+.unit-account{display:flex;align-items:center;gap:10px;padding:5px 0}
+.unit-account span{flex:none;white-space:nowrap!important}
+.unit-account button{flex:none;border:0;background:transparent;padding:2px 0;font-size:13px}
+
+#unitList .actions button{font-size:15px;font-weight:400;line-height:1.5;color:#2264bf;border:0;background:transparent;padding:2px 0}
+
+.saved-filter.is-selected{background:#1966e6;border-color:#1966e6}
+.saved-filter.is-selected>button{color:#fff}
+.saved-filter.is-selected .saved-filter-delete{color:#fff}
+.saved-filter>button:first-child:active{background:#eaf2ff}
+.saved-filter.is-selected>button:first-child:active{background:#1457c5}
+
+.unit-account-field{white-space:nowrap!important}
+.account-manager{z-index:110}.account-editor{z-index:120}.account-manager-body{padding:24px;overflow:auto}.managed-account,.draft-account{padding:12px 0;border-bottom:1px solid #e4eaf3}.managed-account button{border:0;background:none;padding:2px 6px}.account-manager dd{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.unit-account-field{min-height:32px;line-height:22px;padding:5px 0}
+
+.unit-combobox{position:relative}.unit-combobox-menu{position:absolute;top:100%;left:0;right:0;z-index:10;max-height:210px;overflow:auto;background:white;border:1px solid #d5dfed;border-radius:8px;box-shadow:0 5px 14px #22334f22}.unit-combobox-menu button{display:block;width:100%;text-align:left;border:0;border-radius:0}.unit-combobox-menu button:hover{background:#eaf2ff}
+
+.unit-filters,#supplierExtraFilters{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#supplierExtraFilters{flex:1}#supplierExtraFilters input{width:142px;height:42px;font-size:13px}#supplierExtraFilters button,#clearFilters{height:42px;font-size:13px;flex:none}#saveUnitFilters{margin-left:auto}
+
+.filter-actions{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;flex:none;margin-left:auto}#paymentSection .filter-actions #saveFilters,.filter-actions #saveUnitFilters{margin-left:0}.filter-actions button{white-space:nowrap}
+
+#supplierExtraFilters select{width:142px;height:42px;font-size:13px}
+/* Keep each filter toolbar on one line, including its actions. */
+#paymentSection .filters{flex-wrap:nowrap;overflow-x:auto}
+#paymentSection .filters>select{flex:1 1 130px;min-width:105px}
+#paymentSection .filters #search{flex:1.4 1 220px;min-width:175px}
+#paymentSection .payment-date-filter{flex:1 1 185px;min-width:160px}
+#paymentSection .payment-date-filter select{min-width:100px;width:100%;flex:1}
+.unit-filters{flex-wrap:nowrap;overflow-x:auto}
+.unit-filters>#unitFilter{flex:0 0 160px}
+#supplierExtraFilters{flex-wrap:nowrap;min-width:0;flex:1}
+#supplierExtraFilters select{flex:1 1 125px;min-width:105px}
+
+.column-sort{border:0;background:transparent;padding:0;color:inherit;font:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}.column-sort.is-sorted{color:#1769e0}.column-sort .sort-direction{font-weight:800;text-decoration:underline}.column-sort:focus-visible{outline:2px solid #4386ec;outline-offset:3px}
+
+.unit-filters>#unitSearch{flex:1 1 220px;min-width:180px;width:220px;height:42px;font-size:13px}
+/* Keep unit filters inside the panel; only the data table scrolls horizontally. */
+.unit-filters{display:grid;grid-template-columns:minmax(180px,1.25fr) minmax(120px,.75fr) minmax(0,2.5fr);overflow:visible;gap:10px}
+.unit-filters>#unitSearch,.unit-filters>#unitFilter{width:100%;min-width:0;box-sizing:border-box}
+#supplierExtraFilters{width:100%;min-width:0;gap:10px}
+#supplierExtraFilters select{width:0;min-width:0;flex:1 1 0}
+#supplierExtraFilters .filter-actions{flex:0 0 auto}
+@media(max-width:900px){.unit-filters{grid-template-columns:minmax(0,1fr) minmax(120px,.6fr)}#supplierExtraFilters{grid-column:1/-1}}
+
+#supplierExtraFilters [data-supplier-query="company_type"]{flex:.8 1 0}
+#supplierExtraFilters #supplierStatus{flex:0 0 76px;width:76px}
+
+#savedUnitFilters{padding-top:16px}
+
+/* Preserve readable labels in the compact payment and supplier filter rows. */
+#paymentSection .filters>#invoice,#paymentSection .filters>#payerFilter{min-width:130px}
+#supplierExtraFilters{flex-wrap:wrap}
+#supplierExtraFilters select:not(#supplierStatus){min-width:124px}

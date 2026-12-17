@@ -1,0 +1,79 @@
+@media(max-width:760px){
+ .shell{display:block!important}aside{position:static!important;width:auto!important;padding:14px!important;border-right:0!important}
+ aside .brand{margin-bottom:12px}aside nav{display:flex!important;overflow-x:auto;gap:8px;padding-bottom:8px}aside nav button{flex:0 0 auto;width:auto!important;white-space:nowrap;margin:0!important;padding:10px!important}
+ aside .user{position:static!important;padding:8px!important;margin-top:8px!important}main{padding:14px!important;min-width:0}main header{flex-wrap:wrap;gap:10px}main header>div{width:100%}main header h1{font-size:24px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.filter-group{flex-wrap:wrap}.filter-select,.cloud-toolbar input{max-width:100%}
+ .overlay{padding:8px}.modal{width:100%!important;max-width:100%!important;max-height:94vh!important}.modal .mh,.modal .mf{padding:12px!important;gap:10px}.modal .form{padding:14px!important;grid-template-columns:1fr!important}.form .wide{grid-column:1!important}
+ .history-body{padding:12px}.history-grid,.billing-summary,.stats-grid{grid-template-columns:1fr!important}.history-gallery,.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.modal button{min-height:44px}.panel{overflow-x:auto}
+}
+
+.cloud-toolbar{flex-wrap:wrap}.cloud-toolbar>.filter-group{flex-wrap:wrap}.cloud-toolbar #monthFilter{width:155px;min-width:0}.cloud-toolbar [hidden]{display:none!important}
+.orders-panel table{min-width:1200px}.orders-panel th:nth-child(7),.orders-panel td:nth-child(7){min-width:100px}.orders-panel th:nth-child(8),.orders-panel td:nth-child(8){min-width:125px}.orders-panel th:nth-child(9),.orders-panel td:nth-child(9){min-width:160px}
+
+.toolbar.cloud-toolbar{grid-template-columns:minmax(0,1fr);gap:12px 16px}
+.toolbar.cloud-toolbar>.filter-group,.toolbar.cloud-toolbar>.sync-status{grid-column:1/-1}
+.panel.orders-panel{overflow-x:auto}.panel.orders-panel table{min-width:1320px;table-layout:fixed}
+.panel.orders-panel th:nth-child(1){width:125px}.panel.orders-panel th:nth-child(2){width:160px}.panel.orders-panel th:nth-child(3){width:190px}.panel.orders-panel th:nth-child(4){width:165px}.panel.orders-panel th:nth-child(5){width:90px}.panel.orders-panel th:nth-child(6){width:105px}.panel.orders-panel th:nth-child(7){width:115px}.panel.orders-panel th:nth-child(8){width:145px}.panel.orders-panel th:nth-child(9){width:190px}
+.panel.orders-panel td{overflow-wrap:anywhere}.panel.orders-panel td:nth-child(8) .badge{white-space:normal;line-height:1.6}.panel.orders-panel td:nth-child(9) button{white-space:normal}
+@media(max-width:760px){.toolbar.cloud-toolbar{grid-template-columns:1fr}}
+
+.panel.orders-panel td:nth-child(5){white-space:nowrap}
+
+/* Service-only phone layout. Desktop rules above deliberately remain unchanged. */
+@media(max-width:760px){
+ .shell,.shell.platform-sidebar-collapsed{display:block!important;min-width:0}
+ .shell>aside{display:block!important;position:static!important;height:auto!important;max-height:none!important;width:100%!important;box-sizing:border-box;padding:10px 12px!important;background:#fff}
+ .shell.platform-sidebar-collapsed>aside{display:none!important}
+ .shell>aside .brand{display:none}
+ .shell>aside nav{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px;padding:0 0 6px!important;overscroll-behavior-x:contain}
+ .shell>aside nav button{min-height:44px;flex-shrink:0}
+ .shell>aside .user{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 0 0!important;padding:4px 0!important;font-size:12px}
+ .shell>aside .user .small{display:none}
+ .shell>aside .update-log-entry{margin:0!important;padding:4px 0!important}
+ .shell>aside .user>*{margin:0!important;padding:4px!important;min-height:32px!important}
+ .shell>aside .user button,.shell>aside .user a{display:inline-flex!important;width:auto!important}
+ .shell>aside .user br{display:none}
+ .shell>main{width:auto!important;margin:0!important;padding:12px!important}
+ .platform-sidebar-toggle{min-height:40px;margin-bottom:12px!important}
+ main header{gap:10px!important;margin-bottom:14px!important}
+ main header h1,.offline-hero h1,.return-heading h2{font-size:22px!important;line-height:1.35}
+ .offline-hero{padding:0!important;margin:0 0 14px!important;gap:10px!important}
+ .stats,.offline-summary{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:112px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;gap:8px!important;margin-bottom:14px!important}
+ .stats>*,.offline-summary .card{min-width:0;padding:12px 9px!important;border-radius:12px!important}
+ .stats b,.offline-summary b{font-size:22px!important;overflow-wrap:anywhere}
+ .stats .small,.offline-summary span{font-size:12px!important}
+ .return-stats{gap:8px!important;margin-bottom:14px!important}
+ .return-heading{gap:8px;margin-bottom:14px}
+ .toolbar.cloud-toolbar,.offline-tools,.return-tools,.billing-tools{padding:12px!important;gap:8px!important;min-width:0;box-sizing:border-box}
+ .filter-group{gap:8px!important;min-width:0}
+ .filter-group select,.offline-tools select,.return-tools select{min-width:0!important;max-width:100%;box-sizing:border-box}
+ .offline-tools>input,.return-tools>input,.billing-tools>input{flex:1 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box}
+ .offline-tabs{padding:12px 12px 0!important}
+ .sync-status{margin:0!important}
+ .platform-table-scroll{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+ /* Let the entire row scroll on a phone: a fixed action column covered most data. */
+ .shell main table th:last-child,.shell main table td:last-child{position:static!important;box-shadow:none!important}
+ .platform-table-dock{max-width:100%;box-sizing:border-box}
+ .shell main button,.shell main select{min-height:40px}
+ .shell main input,.shell main select,.shell main textarea,.overlay input,.overlay select,.overlay textarea,.return-dialog input,.return-dialog select,.return-dialog textarea{font-size:16px!important}
+ .overlay{padding:8px!important;box-sizing:border-box}
+ .overlay .modal{max-height:calc(100dvh - 16px)!important;min-width:0!important;display:flex;flex-direction:column;overflow:hidden}
+ .overlay .modal>.form,.overlay .modal>.body,.overlay .modal>.history-body{overflow-y:auto;min-height:0;overscroll-behavior-y:contain;padding:14px!important}
+ .overlay .modal>.mh,.overlay .modal>.mf{flex-shrink:0;flex-wrap:wrap}
+ .offline-form,.offline-channel-row{grid-template-columns:minmax(0,1fr)!important}
+ .offline-form .product-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+ .offline-form .product-line>*{min-width:0}
+ .return-dialog{width:calc(100% - 16px);max-width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .return-dialog-heading,.return-dialog-body{padding:14px}
+ .return-dialog button{min-height:44px}
+ .return-detail-grid,.return-amounts{grid-template-columns:minmax(0,1fr)!important}
+ .return-dialog .return-footer{position:sticky;bottom:0;background:#fff;padding:12px 0;margin-top:12px}
+}
+
+/* Compact service repair filters, including the saved-plan/sync line. */
+.panel.orders-panel>.toolbar.cloud-toolbar{padding:12px 16px;gap:8px 12px}
+.panel.orders-panel .repair-preset-line{gap:8px;margin:0;padding:0;min-height:24px}
+.panel.orders-panel .repair-preset-line .service-presets{padding-top:0}
+.panel.orders-panel .repair-preset-line .preset-tag button:first-child{padding-top:5px;padding-bottom:5px}
+
+.service-cell-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}

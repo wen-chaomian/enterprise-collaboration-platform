@@ -1,0 +1,128 @@
+.vue-tasks{--el-color-primary:#1769e0;color:#22334f;font-size:14px}
+.vue-tasks .vue-table-panel{padding:0;overflow:hidden;border:1px solid #dce5f1;border-radius:12px}
+.vue-tasks .vue-table-scroll{overflow:auto;max-height:none;min-height:110px}
+.vue-tasks table{border-collapse:collapse;table-layout:fixed;min-width:1350px;width:100%;margin:0}
+.vue-tasks th{position:sticky;top:0;background:#f5f8fc;z-index:1;text-align:left}
+.vue-tasks td,.vue-tasks th{padding:12px 15px;border-bottom:1px solid #e7edf5;vertical-align:top}
+.vue-tasks .pager{padding:8px 12px;display:flex;justify-content:flex-end;align-items:center;gap:8px;border-top:1px solid #e7edf5}
+.vue-tasks .pager button{padding:5px 9px}
+.vue-tasks .task-row-actions{height:26px}
+.vue-tasks .column-sort{border:0;background:none;padding:0;font:inherit;color:inherit}
+.vue-tasks .column-sort.is-sorted{color:#1769e0}
+.vue-tasks textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit}
+.workspace-vue-dialog{--el-color-primary:#1769e0;border-radius:14px!important;padding:0!important;max-width:calc(100vw - 32px);max-height:90dvh;display:flex;flex-direction:column;color:#22334f}
+.workspace-vue-dialog .el-dialog__header{padding:16px 20px;border-bottom:1px solid #e1e8f2;margin:0}
+.workspace-vue-dialog .el-dialog__title{font-size:20px;font-weight:700}
+.workspace-vue-dialog .el-dialog__headerbtn{top:16px;right:16px;width:32px;height:32px;padding:6px}
+.workspace-vue-dialog .el-dialog__body{padding:18px 20px;min-height:0;overflow:auto;font-size:15px;line-height:1.5}
+.workspace-vue-dialog label{display:grid;gap:6px;color:#22334f;font-size:15px}
+.workspace-vue-dialog input,.workspace-vue-dialog textarea{width:100%;box-sizing:border-box;border:1px solid #d5dfed;border-radius:7px;padding:10px 12px;font:inherit;color:inherit}
+.workspace-vue-dialog input{height:42px}.workspace-vue-dialog textarea{min-height:96px;resize:vertical}
+.workspace-vue-dialog .vue-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.workspace-vue-dialog .wide{grid-column:1/-1}
+.workspace-vue-dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;padding:0;border:0}
+.workspace-vue-dialog .el-button{height:40px;padding:0 18px;margin:0;font-size:14px}
+.workspace-vue-dialog .record-input-choice button{height:42px;width:100%}
+body:has(.vue-tasks) .record-choice-menu{z-index:4000}
+@media(max-width:640px){.vue-tasks .task-filters{gap:8px}.vue-tasks .task-filters select{width:calc(50% - 4px)}.vue-tasks .vue-table-scroll{max-height:none}.workspace-vue-dialog .vue-form-grid{grid-template-columns:1fr}.workspace-vue-dialog .el-dialog__body{padding:16px}.vue-tasks .finance-grid-toolbar{flex-wrap:wrap}}
+
+@media(max-width:640px){.vue-tasks .task-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:10px}.vue-tasks .task-filters{flex:none;width:100%;min-width:0;display:grid;grid-template-columns:1fr 1fr}.vue-tasks .task-filters select{width:100%;min-width:0}.vue-tasks .task-filters input{grid-column:1/-1;width:100%;min-width:0}.vue-tasks .finance-grid-toolbar{justify-content:flex-end}.vue-tasks .pager{flex-wrap:wrap}.vue-tasks .pager button{white-space:nowrap}}
+
+.vue-records input{width:100%;box-sizing:border-box;font:inherit}
+.vue-records td{white-space:normal;overflow-wrap:anywhere}
+.vue-records .task-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vue-records .task-filters{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.vue-records .task-filters input[type=search]{width:240px}
+.vue-records .task-filters select{width:auto;min-width:140px;max-width:190px}
+.vue-records .finance-grid-toolbar{display:flex;gap:8px}
+.vue-records [data-custom]{display:flex;gap:5px;align-items:center}
+.workspace-vue-dialog [data-layout=supplier-prices]{grid-template-columns:repeat(12,minmax(0,1fr))}
+.workspace-vue-dialog [data-layout=supplier-prices]>label{grid-column:span var(--form-span,6)}
+.workspace-vue-dialog [data-layout=supplier-prices]>label.wide{grid-column:1/-1}
+@media(max-width:640px){.workspace-vue-dialog [data-layout=supplier-prices]{grid-template-columns:1fr}.workspace-vue-dialog [data-layout=supplier-prices]>label{grid-column:1/-1}.vue-records .task-filters input[type=search]{width:100%}}
+
+.vue-weekly table{min-width:0}.vue-weekly .task-row td{white-space:pre-wrap;overflow-wrap:anywhere}
+.vue-weekly .task-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.vue-weekly .task-filters{display:flex;gap:12px;align-items:center;flex:1}.vue-weekly .finance-grid-toolbar{display:flex;gap:8px}
+
+.knowledge-vue-dialog button,.knowledge-vue-targets button{font:inherit;border:1px solid #d5e1f1;border-radius:7px;background:white;color:#1763da;padding:9px 14px;cursor:pointer}
+.knowledge-vue-dialog .primary,.knowledge-vue-targets .primary{background:#2166e5;color:white;border-color:#2166e5}
+.knowledge-vue-dialog select{font:inherit;padding:9px 12px;border:1px solid #d5e1f1;border-radius:7px;background:white;color:#243653}
+.knowledge-vue-targets label{display:flex;align-items:center;gap:10px}.knowledge-vue-targets input[type=checkbox]{width:16px;height:16px}
+.knowledge-vue-view .knowledge-body{white-space:pre-wrap;overflow-wrap:anywhere}.knowledge-vue-dialog .error,.vue-knowledge .error{color:#bc2424}
+
+.vue-guide-scroll{overflow:auto;max-height:none}
+.job-guide-main .vue-guide-sort{padding:0;min-height:0;border:0;background:none;color:inherit;font:inherit}.job-guide-main .vue-guide-sort.selected{color:#1763da}
+.guide-vue-dialog button{font:inherit;padding:9px 14px;border:1px solid #d5e1f1;border-radius:7px;background:#fff;color:#1763da;cursor:pointer}.guide-vue-dialog .primary{background:#2166e5;color:#fff}.guide-vue-dialog [data-delete]{margin-right:auto;color:#bd3434}.guide-vue-dialog [role=status]{color:#bc2424}
+.guide-vue-dialog .vue-guide-steps{overflow:auto;border:1px solid #dce5f1;border-radius:8px}.vue-guide-steps table{border-collapse:collapse;width:100%;min-width:620px;table-layout:fixed}.vue-guide-steps th{background:#f4f7fc;text-align:left;color:#60738f}.vue-guide-steps th:first-child{width:48px}.vue-guide-steps th:nth-child(2){width:180px}.vue-guide-steps th:last-child{width:94px}.vue-guide-steps td,.vue-guide-steps th{padding:10px;border-bottom:1px solid #e3eaf4;vertical-align:middle}.guide-vue-dialog .vue-guide-steps textarea{height:64px;min-height:64px}.vue-guide-step-actions{display:flex;gap:3px}.guide-vue-dialog .vue-guide-step-actions button{border:0;padding:2px 5px}.guide-vue-dialog button:disabled{opacity:.4;cursor:default}.guide-vue-dialog [data-add-step]{justify-self:start}.guide-vue-read .vue-guide-steps th:last-child{width:auto}
+
+.guide-vue-dialog .el-dialog__footer{padding:16px 22px;border-top:1px solid #e3eaf4;flex:none}.guide-vue-dialog footer{margin-top:0}.guide-vue-dialog .el-dialog__body{overscroll-behavior:contain}.guide-vue-dialog form{margin:0}.guide-vue-dialog .el-dialog__header{flex:none}
+
+.guide-vue-dialog{margin:5dvh auto!important;max-height:90dvh;box-sizing:border-box}
+
+.project-vue-dialog{margin:5dvh auto!important;max-height:90dvh;box-sizing:border-box}.project-vue-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.project-vue-grid label{display:flex;flex-direction:column;gap:8px}.project-vue-grid .wide{grid-column:1/-1}.project-vue-grid textarea{height:100px;min-height:80px;resize:vertical}.project-vue-grid textarea[name=content]{height:140px}.project-vue-drawer .el-drawer__body{overflow:auto;padding:0}.project-vue-drawer .el-drawer__header{margin:0;padding:20px 24px;border-bottom:1px solid #e4eaf3}.project-vue-drawer .el-drawer__footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid #e4eaf3}.project-vue-drawer .el-drawer__footer button{min-width:104px}.project-vue-drawer .rp-detail{padding:22px 24px}@media(max-width:640px){.project-vue-grid{grid-template-columns:1fr}.project-vue-dialog{width:calc(100vw - 24px)!important}}
+.project-vue-drawer{height:100dvh!important;max-height:100dvh;max-width:100vw;border-radius:0!important}.project-vue-dialog .el-dialog__footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid #e4eaf3;flex:none}.project-vue-dialog .el-dialog__footer button{min-width:104px}
+
+/* Keep paired payment actions together in the pinned final column. */
+.platform-table-scroll [data-payment-table] .payment-action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.platform-table-scroll [data-payment-table] .payment-action-row button {
+  margin: 0;
+}
+.platform-table-scroll [data-payment-table] .platform-action-cell {
+  min-width: 150px;
+}
+
+.sync-status{display:block;color:#7b8799;font-size:12px;margin:8px 0}.sync-notice{padding:10px 12px;border:1px solid #f4d49a;border-radius:9px;background:#fff8e9;color:#925a00;font-size:13px;margin:10px 0}
+
+/* Preserve the original process editor's horizontal labels and compact spacing. */
+.guide-vue-process{max-height:88dvh;margin:6dvh auto!important}
+.guide-vue-process .el-dialog__header{padding:18px 22px}
+.guide-vue-process .el-dialog__body{padding:22px}
+.guide-vue-process .vue-guide-field{grid-template-columns:88px minmax(0,1fr);align-items:start;gap:12px}
+.guide-vue-process .vue-guide-field>span{padding-top:10px}
+.guide-vue-process .vue-guide-field textarea{height:68px;min-height:68px}
+.guide-vue-process .vue-guide-steps td{border-right:1px solid #e3eaf4}
+.guide-vue-process .vue-guide-steps td:last-child{border-right:0}
+.guide-vue-process .vue-guide-steps td:first-child{text-align:center;color:#6c7e98}
+.guide-vue-process .vue-guide-step-actions [data-remove]{color:#c03b3b}
+@media(max-width:700px){.guide-vue-process .vue-guide-field{grid-template-columns:1fr;gap:7px}.guide-vue-process .vue-guide-field>span{padding-top:0}.vue-records .task-filters input[type=search]{width:100%}}
+
+/* Match the original project dialog and drawer spacing. */
+.project-vue-dialog .el-dialog__header{padding:18px 24px}
+.project-vue-dialog .el-dialog__footer button,.project-vue-drawer .el-drawer__footer button{height:42px;padding:9px 18px;margin:0;white-space:nowrap}
+.project-vue-drawer .el-drawer__footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@media(max-width:640px){.project-vue-dialog{max-height:92dvh}.project-vue-dialog .el-dialog__header,.project-vue-drawer .el-drawer__header,.project-vue-drawer .rp-detail{padding:16px}.project-vue-dialog .el-dialog__footer,.project-vue-drawer .el-drawer__footer{padding:14px 16px;gap:10px}.project-vue-dialog .el-dialog__footer button,.project-vue-drawer .el-drawer__footer button{flex:1;min-width:0}}
+
+/* Compact dialog chrome, scoped to each dialog family (never media previews). */
+.payment-modal .dialog header,.account-manager .dialog header,.account-editor .dialog header{padding:16px 20px}
+.payment-modal .dialog form,.account-editor .dialog form{padding:18px 20px;min-height:0;font-size:15px;line-height:1.5}
+.payment-modal .formGrid,.account-editor .formGrid{gap:12px 16px}
+.payment-modal .formGrid label,.account-editor .formGrid label{gap:6px}
+.payment-modal .dialog footer,.account-editor .dialog footer{margin-top:16px;gap:10px}
+.payment-modal .error:empty,.workspace-vue-dialog .error:empty{display:none}
+.payment-modal .payment-message-dialog{width:440px}
+.payment-message-dialog #dialogBody{display:block;font-size:16px;line-height:1.6}
+.payment-message-dialog #dialogBody>p{margin:0}
+.payment-modal #closeDialog{width:32px;height:32px;min-height:0;padding:0;flex:none}
+.workspace-vue-dialog .el-dialog__headerbtn{top:12px;right:14px}
+.workspace-vue-dialog .el-dialog__footer{padding:12px 20px}
+.workspace-vue-dialog label{line-height:1.5}
+.service-filter-dialog,.preset-name-dialog{padding:20px;font-size:15px;line-height:1.5}
+.service-filter-dialog h3,.preset-name-dialog h3{margin:0 0 14px;font-size:18px}
+.service-filter-dialog input{margin:6px 0 12px}
+.service-filter-dialog [role=alert]:empty,.preset-name-dialog [role=alert]:empty{display:none}
+.account-password-dialog,#returnTrackingCorrection{font-size:15px;line-height:1.5}
+#editor.mask>.modal{padding:20px;max-height:90dvh;overflow:auto}
+#editor.mask .editor-actions{gap:10px;margin-top:16px}
+#editorMessage:empty{display:none}
+
+#overlay>.modal .mh,#dispatchPrompt>.modal .mh{padding:16px 20px}
+#overlay>.modal .mh p:empty,#serviceLookupHint:empty{display:none}
+#overlay>.modal .form{padding:18px 20px;gap:12px 16px;font-size:15px}
+#overlay>.modal .mf{padding:12px 20px;gap:10px}
+#dispatchPrompt>.modal{width:min(440px,calc(100vw - 32px));font-size:16px}
+.offline-date-dialog,.offline-refund-dialog{font-size:15px;line-height:1.5}

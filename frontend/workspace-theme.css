@@ -1,0 +1,135 @@
+/* 工作台统一主题：浅色顶栏 · 蓝（2026-11-19 界面优化）
+   只覆盖外观；不改 DOM、表头文字、按钮文字与顺序。窄屏（≤1000px）沿用原有移动端布局。
+   依赖：各入口页在所有其他样式之后引用本文件，并登记在 SHARED_WEB_ASSETS。 */
+:root{
+ --ui-pri:#2f6fcf;--ui-pri-hover:#2559ae;--ui-pri-soft:#e4eefb;--ui-bg:#f2f6fb;--ui-surface:#fff;--ui-surface-2:#f8fafd;
+ --ui-line:#e0e8f2;--ui-line-strong:#c8d6e6;--ui-text:#172233;--ui-text2:#46566c;--ui-mute:#76869c;--ui-th:#5f7390;
+ --ui-shadow:0 2px 10px rgba(30,70,140,.08);--ui-shadow-lg:0 20px 50px rgba(30,70,140,.2);
+}
+body{background:var(--ui-bg)!important;color:var(--ui-text);-webkit-font-smoothing:antialiased}
+
+/* App-owned modal backdrops cover the sticky header (40) and mobile menu (48).
+   Nested dialogs, media previews and native dialogs keep their own stacking order. */
+#sheet.mask, #editor.mask { z-index:100 }
+#editor.mask > .modal { max-width:calc(100vw - 24px) }
+
+/* ---------- 桌面顶栏与左侧模块栏 ---------- */
+@media(min-width:1001px){
+ :root{--workspace-rail:clamp(204px,16vw,216px)}
+ body :is(#workspace,.shell,#appView,#app)>aside{
+  position:sticky!important;top:0;left:auto;z-index:40;width:auto!important;height:auto!important;min-height:0;max-height:none;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap;align-items:center;gap:6px 18px;
+  padding:10px 28px!important;margin:0!important;box-sizing:border-box;overflow:visible;
+  background:#fff!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;box-shadow:0 1px 0 var(--ui-line),0 6px 20px rgba(30,70,140,.06)!important;color:var(--ui-text)
+ }
+ body :is(#workspace,.shell,#appView,#app){display:block!important}
+ body :is(#workspace,.shell,#appView,#app)>main{margin:0 0 0 var(--workspace-rail)!important;width:auto!important;max-width:none!important;padding:22px 32px 32px!important;box-sizing:border-box;min-width:0}
+ /* 品牌 */
+ body :is(#workspace,.shell,#appView,#app)>aside :is(#brand,.brand,.workspace-brand){display:flex!important;align-items:center;gap:12px;padding:0!important;margin:0 auto 0 0!important;border:0;flex:none;font-size:17px}
+ body :is(#workspace,.shell,#appView,#app)>aside :is(#brand,.brand,.workspace-brand)>:first-child{width:38px!important;height:38px!important;flex:0 0 38px!important;min-width:38px!important;border-radius:12px!important;background:var(--ui-pri)!important;font-size:16px!important;color:#fff}
+ body :is(#workspace,.shell,#appView,#app)>aside :is(#brand,.brand,.workspace-brand) small{display:block;margin:2px 0 0;font-size:12px;line-height:1.2;color:var(--ui-mute);font-weight:400}
+ /* 导航 */
+ body :is(#workspace,.shell,#appView,#app)>aside>nav{
+  position:absolute!important;inset:100% auto auto 0!important;box-sizing:border-box;
+  width:var(--workspace-rail)!important;height:calc(100dvh - 100%)!important;max-height:none!important;
+  display:flex!important;flex-flow:column nowrap!important;align-items:stretch;justify-content:flex-start!important;
+  gap:4px;margin:0!important;padding:16px 10px!important;overflow:auto!important;overscroll-behavior:contain;
+  background:#e4eefb!important;color:#233f64;border-right:1px solid #d0dfef;
+ }
+ body :is(#workspace,.shell,#appView,#app)>aside .nav-caption{display:none}
+ body :is(#workspace,.shell,#appView,#app)>aside nav :is(.contract-subnav,.boss-order-modules){padding-left:12px}
+ body :is(#workspace,.shell,#appView,#app)>aside nav :is(button,a):not([hidden]){
+  display:inline-flex;flex:none!important;align-items:center;width:100%!important;min-height:38px!important;margin:0!important;padding:8px 12px!important;
+  gap:9px;justify-content:flex-start!important;border-radius:5px!important;font-size:16px!important;line-height:1.4!important;font-weight:600;color:#283443!important;background:transparent!important;white-space:nowrap!important;text-align:left;
+ }
+ body :is(#workspace,.shell,#appView,#app)>aside nav button:has(.contract-toggle){padding-right:32px!important}
+ body :is(#workspace,.shell,#appView,#app)>aside nav :is(button,a):hover{background:#eef3fb!important;color:var(--ui-pri)!important}
+ body :is(#workspace,.shell,#appView,#app)>aside nav :is(button,a):is(.active,.on,.selected,[aria-current="page"]){background:#eef0f2!important;color:#182431!important;font-weight:650!important}
+ body :is(#workspace,.shell,#appView,#app)>aside nav :is(.active,.on,.selected,[aria-current="page"]):hover{background:#eef0f2!important;color:#182431!important}
+ body :is(#workspace,.shell,#appView,#app)>aside nav svg{display:none}
+ body :is(#workspace,.shell,#appView,#app)>aside nav svg.module-nav-icon{display:block;width:18px;height:18px;flex:0 0 18px;fill:currentColor;stroke:none}
+ /* 更新日志 + 账号区并到顶栏右侧 */
+ body :is(#workspace,.shell,#appView,#app)>aside .update-log-entry{margin:0!important;padding:0!important;flex:none;order:3}
+ body :is(#workspace,.shell,#appView,#app)>aside .update-log-entry button{padding:8px 12px!important;border-radius:999px;color:var(--ui-text2)}
+ body :is(#workspace,.shell,#appView,#app)>aside :is(.payment-account,.workspace-account,.account,.user){
+  order:4;display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0!important;padding:0!important;border:0!important;flex:none;max-width:420px;
+ }
+ body :is(#workspace,.shell,#appView,#app)>aside .payment-account-row{display:flex!important;align-items:center;gap:9px}
+ body :is(#workspace,.shell,#appView,#app)>aside :is(.payment-avatar,.account-avatar){background:var(--ui-pri)!important;color:#fff!important}
+ body :is(#workspace,.shell,#appView,#app)>aside :is(#logout,#logoutBtn,.link,.account-password-button){padding:4px 6px!important;width:auto!important;font-size:14px!important;color:var(--ui-text2)!important;background:none!important;border:0}
+ body :is(#workspace,.shell,#appView,#app)>aside :is(#logout,#logoutBtn,.link,.account-password-button):hover{color:var(--ui-pri)!important;text-decoration:underline}
+ body :is(#workspace,.shell,#appView,#app)>aside .account-password-button{grid-column:auto!important;color:var(--ui-pri)!important}
+ /* 顶栏已取代侧栏，收起按钮不再需要 */
+ .workspace-edge-toggle,.platform-sidebar-toggle{display:none!important}
+ /* 管理后台原为深色侧栏，统一为浅色顶栏 */
+ body #appView>aside :is(b,strong,span,small){color:inherit}
+ body #appView>aside .user,body #appView>aside .account{gap:2px 14px!important}
+}
+
+/* ---------- 页面标题 ---------- */
+:is(#workspace,.shell,#appView,#app)>main :is(h1){font-size:26px!important;line-height:1.3;color:var(--ui-text)}
+
+/* ---------- 统计卡：左侧圆点 + 数字 ---------- */
+:is(#workspace,.shell,#appView,#app)>main :is(.stat,button.card){
+ position:relative;background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:var(--ui-shadow)!important;transition:box-shadow .2s,background .2s;
+}
+:is(#workspace,.shell,#appView,#app)>main :is(.stat,button.card):is(:hover,[aria-pressed=true],.active,.on){box-shadow:0 0 0 2px var(--ui-pri),var(--ui-shadow)!important}
+:is(#workspace,.shell,#appView,#app)>main :is(.stat,button.card):not(:has(.repair-stat-values))>:is(span,small):last-child::before{
+ content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ui-pri);margin-right:8px;vertical-align:1px}
+:is(#workspace,.shell,#appView,#app)>main .stat:has(.repair-stat-values)>small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ui-pri);margin-right:8px;vertical-align:1px}
+
+/* Keep the first summary margin inside the borderless order panel. */
+.finance-orders .panel:has(> .fo-offline-summary){display:flow-root}
+
+/* ---------- 面板 / 输入 / 按钮 ---------- */
+:is(#workspace,.shell,#appView,#app)>main :is(.panel,.orders-panel,.return-panel,.billing-table){background:#fff!important;border:0!important;border-radius:18px!important;box-shadow:var(--ui-shadow)!important}
+:is(#workspace,.shell,#appView,#app)>main :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(:where(.contract-original *, .contract-original-dialog *)){
+ border:1px solid var(--ui-line-strong)!important;border-radius:999px!important;background:#fff;color:var(--ui-text);transition:border-color .15s,box-shadow .2s}
+:is(#workspace,.shell,#appView,#app)>main textarea:not(:where(.contract-original *, .contract-original-dialog *)){border-radius:14px!important}
+:is(#workspace,.shell,#appView,#app)>main :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(:where(.contract-original *, .contract-original-dialog *)):hover{border-color:var(--ui-pri)!important}
+:is(#workspace,.shell,#appView,#app)>main :is(input:not([type=checkbox]):not([type=radio]),select,textarea):not(:where(.contract-original *, .contract-original-dialog *)):focus{outline:0!important;border-color:var(--ui-pri)!important;box-shadow:0 0 0 4px var(--ui-pri-soft)!important}
+:is(#workspace,.shell,#appView,#app)>main button:is(.primary,.pay,.btn-primary,.main-action){background:var(--ui-pri)!important;border-color:var(--ui-pri)!important;color:#fff!important;border-radius:999px!important}
+:is(#workspace,.shell,#appView,#app)>main button:is(.primary,.pay,.btn-primary,.main-action):hover:not(:disabled){background:var(--ui-pri-hover)!important}
+:is(#workspace,.shell,#appView,#app)>main button:is(.outline,.ghost,.secondary){border:1px solid var(--ui-line-strong)!important;border-radius:999px!important;background:#fff!important;color:var(--ui-text2)!important}
+:is(#workspace,.shell,#appView,#app)>main button:is(.outline,.ghost,.secondary):hover:not(:disabled){border-color:var(--ui-pri)!important;color:var(--ui-pri)!important}
+:is(#workspace,.shell,#appView,#app)>main :is(.tabs,.repair-customer-tabs) button.on,
+:is(#workspace,.shell,#appView,#app)>main :is(.tabs,.repair-customer-tabs) button.active{background:var(--ui-pri)!important;color:#fff!important}
+
+/* ---------- 表格 ---------- */
+:is(#workspace,.shell,#appView,#app)>main table :is(th){background:var(--ui-surface-2)!important;color:var(--ui-th)!important;font-weight:600}
+:is(#workspace,.shell,#appView,#app)>main table td{border-color:var(--ui-line)!important}
+:is(#workspace,.shell,#appView,#app)>main table tbody tr:hover td{background:#f5f9ff}
+:is(#workspace,.shell,#appView,#app)>main :is(td,th) :is(a,button.link,.link){color:var(--ui-pri)}
+
+/* 付款类统计卡（button.card[data-state]）的标签是无包裹的裸文本，不改 DOM 就无法稳定地在其前加圆点，故这一类卡片不加圆点，仅保留白底、圆角与选中描边。 */
+
+/* ---------- 窄屏：保留原有布局，仅统一配色与控件外观 ---------- */
+@media(max-width:1000px){
+ aside :is(.account-password-button,#logout,#logoutBtn,.link){background:none!important;border:0!important;box-shadow:none!important;color:var(--ui-pri)!important;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif!important;padding:6px 0!important;text-align:left;cursor:pointer}
+ aside :is(.payment-avatar,.account-avatar){background:var(--ui-pri)!important;color:#fff!important}
+ aside nav :is(.active,.on,.selected,[aria-current="page"]){background:var(--ui-pri)!important;color:#fff!important}
+ aside :is(#brand,.brand,.workspace-brand)>:first-child{background:var(--ui-pri)!important}
+}
+
+@media(min-width:1001px){
+ body table .order-key-text{font-size:15px!important;font-weight:600!important}
+ body table .order-main-amount{font-weight:600!important}
+}
+
+/* Let the tallest field determine the row, and center each cell within it. */
+body :is(#workspace,.shell,#appView,#app) main tbody > tr > td{vertical-align:middle!important}
+body :is(main,.order-cards) .order-status-chip{
+ display:inline-block;box-sizing:border-box;max-width:100%;
+ font-size:15px!important;font-weight:600!important;line-height:1.4!important;
+ padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 10%,transparent);border-radius:8px;
+ white-space:normal;overflow-wrap:anywhere;
+}
+/* Repair badges use the original filled pill with the current status font. */
+body :is(main,.order-cards) .badge.order-status-chip{
+ border:0;border-radius:99px;padding:4px 10px;
+}
+body :is(main,.order-cards) .order-status-chip:is(.pending-tracking,.s-1){
+ background:#fff0d5;color:#995500;border:0;border-radius:99px;
+}
+body .finance-orders td[data-field="status_label"] .fo-cell,
+body #bossOrders td .clip:has(.order-status-chip){display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset}

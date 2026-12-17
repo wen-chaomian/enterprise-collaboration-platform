@@ -1,0 +1,2004 @@
+[
+  {
+    "name": "Customer",
+    "table": "contract_v2_customers",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "creditCode",
+        "column": "credit_code",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "address",
+        "column": "address",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "contact",
+        "column": "contact",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "phone",
+        "column": "phone",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "email",
+        "column": "email",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "bankName",
+        "column": "bank_name",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "bankAccount",
+        "column": "bank_account",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      },
+      {
+        "key": "updatedAt",
+        "column": "updated_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      }
+    ],
+    "indexes": [
+      [
+        "name"
+      ],
+      [
+        "creditCode"
+      ]
+    ],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "OurCompany",
+    "table": "contract_v2_our_companies",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "creditCode",
+        "column": "credit_code",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "legalPerson",
+        "column": "legal_person",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "contact",
+        "column": "contact",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "phone",
+        "column": "phone",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "email",
+        "column": "email",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "bankName",
+        "column": "bank_name",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "bankAccount",
+        "column": "bank_account",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "address",
+        "column": "address",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "isDefault",
+        "column": "is_default",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "false"
+      },
+      {
+        "key": "enabled",
+        "column": "enabled",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "true"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "CompanySeal",
+    "table": "contract_v2_company_seals",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "companyId",
+        "column": "company_id",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "imagePath",
+        "column": "image_path",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "enabled",
+        "column": "enabled",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "true"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "OurCompany",
+        "field": "companyId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      }
+    ]
+  },
+  {
+    "name": "ContractTemplate",
+    "table": "contract_v2_contract_templates",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "currentVersionId",
+        "column": "current_version_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "ContractTemplateVersion",
+    "table": "contract_v2_contract_template_versions",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "templateId",
+        "column": "template_id",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "versionNo",
+        "column": "version_no",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "filePath",
+        "column": "file_path",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "changeNote",
+        "column": "change_note",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdBy",
+        "column": "created_by",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [],
+    "uniques": [
+      [
+        "templateId",
+        "versionNo"
+      ]
+    ],
+    "relations": [
+      {
+        "target": "ContractTemplate",
+        "field": "templateId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      }
+    ]
+  },
+  {
+    "name": "Contract",
+    "table": "contract_v2_contracts",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "contractNo",
+        "column": "contract_no",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": true,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "title",
+        "column": "title",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "source",
+        "column": "source",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "status",
+        "column": "status",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "archiveType",
+        "column": "archive_type",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyAName",
+        "column": "party_a_name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyACreditCode",
+        "column": "party_a_credit_code",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyAAddress",
+        "column": "party_a_address",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyAContact",
+        "column": "party_a_contact",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyAPhone",
+        "column": "party_a_phone",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyAEmail",
+        "column": "party_a_email",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyABank",
+        "column": "party_a_bank",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "partyAAccount",
+        "column": "party_a_account",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "customerId",
+        "column": "customer_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "ourCompanyId",
+        "column": "our_company_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "sealId",
+        "column": "seal_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "totalAmountCents",
+        "column": "total_amount_cents",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "0"
+      },
+      {
+        "key": "amountInWords",
+        "column": "amount_in_words",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "invoiceType",
+        "column": "invoice_type",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "payMethod",
+        "column": "pay_method",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "signDate",
+        "column": "sign_date",
+        "type": "DateTime",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "startDate",
+        "column": "start_date",
+        "type": "DateTime",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "endDate",
+        "column": "end_date",
+        "type": "DateTime",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "templateVersionId",
+        "column": "template_version_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "maxRiskLevel",
+        "column": "max_risk_level",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "\"none\""
+      },
+      {
+        "key": "bossConfirmed",
+        "column": "boss_confirmed",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "false"
+      },
+      {
+        "key": "bossConfirmNote",
+        "column": "boss_confirm_note",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "productRemark",
+        "column": "product_remark",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "deliveryTime",
+        "column": "delivery_time",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "deliveryAddress",
+        "column": "delivery_address",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "disputeParty",
+        "column": "dispute_party",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "priceMode",
+        "column": "price_mode",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "sourceOrderId",
+        "column": "source_order_id",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "draftJson",
+        "column": "draft_json",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdBy",
+        "column": "created_by",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      },
+      {
+        "key": "updatedAt",
+        "column": "updated_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "voidedAt",
+        "column": "voided_at",
+        "type": "DateTime",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "voidReason",
+        "column": "void_reason",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      }
+    ],
+    "indexes": [
+      [
+        "status",
+        "endDate"
+      ],
+      [
+        "partyAName"
+      ],
+      [
+        "maxRiskLevel"
+      ]
+    ],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "Customer",
+        "field": "customerId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      },
+      {
+        "target": "OurCompany",
+        "field": "ourCompanyId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      },
+      {
+        "target": "CompanySeal",
+        "field": "sealId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      },
+      {
+        "target": "ContractTemplateVersion",
+        "field": "templateVersionId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      }
+    ]
+  },
+  {
+    "name": "ContractItem",
+    "table": "contract_v2_contract_items",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "contractId",
+        "column": "contract_id",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "sort",
+        "column": "sort",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "0"
+      },
+      {
+        "key": "brand",
+        "column": "brand",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "productName",
+        "column": "product_name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "model",
+        "column": "model",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "spec",
+        "column": "spec",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "unit",
+        "column": "unit",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "unitPriceCents",
+        "column": "unit_price_cents",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "quantity",
+        "column": "quantity",
+        "type": "Float",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "amountCents",
+        "column": "amount_cents",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "taxCents",
+        "column": "tax_cents",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "0"
+      },
+      {
+        "key": "fixedTotalCents",
+        "column": "fixed_total_cents",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      }
+    ],
+    "indexes": [
+      [
+        "contractId"
+      ]
+    ],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "Contract",
+        "field": "contractId",
+        "reference": "id",
+        "onDelete": "Cascade"
+      }
+    ]
+  },
+  {
+    "name": "ContractFile",
+    "table": "contract_v2_contract_files",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "contractId",
+        "column": "contract_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "kind",
+        "column": "kind",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "fileName",
+        "column": "file_name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "storagePath",
+        "column": "storage_path",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "size",
+        "column": "size",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "sha256",
+        "column": "sha256",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdBy",
+        "column": "created_by",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [
+      [
+        "contractId"
+      ],
+      [
+        "sha256"
+      ]
+    ],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "Contract",
+        "field": "contractId",
+        "reference": "id",
+        "onDelete": "SetNull"
+      }
+    ]
+  },
+  {
+    "name": "ReviewRule",
+    "table": "contract_v2_review_rules",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "description",
+        "column": "description",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "level",
+        "column": "level",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "scope",
+        "column": "scope",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "\"all\""
+      },
+      {
+        "key": "kind",
+        "column": "kind",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "\"llm\""
+      },
+      {
+        "key": "builtinKey",
+        "column": "builtin_key",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "enabled",
+        "column": "enabled",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "true"
+      },
+      {
+        "key": "sort",
+        "column": "sort",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "0"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "ReviewRecord",
+    "table": "contract_v2_review_records",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "contractId",
+        "column": "contract_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "fileId",
+        "column": "file_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "title",
+        "column": "title",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "trigger",
+        "column": "trigger",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "maxLevel",
+        "column": "max_level",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "\"none\""
+      },
+      {
+        "key": "summaryJson",
+        "column": "summary_json",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "status",
+        "column": "status",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdBy",
+        "column": "created_by",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [
+      [
+        "contractId"
+      ]
+    ],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "Contract",
+        "field": "contractId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      }
+    ]
+  },
+  {
+    "name": "ReviewIssue",
+    "table": "contract_v2_review_issues",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "recordId",
+        "column": "record_id",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "ruleId",
+        "column": "rule_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "level",
+        "column": "level",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "clauseRef",
+        "column": "clause_ref",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "originalText",
+        "column": "original_text",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "problem",
+        "column": "problem",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "suggestion",
+        "column": "suggestion",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "selected",
+        "column": "selected",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "true"
+      },
+      {
+        "key": "finalDecision",
+        "column": "final_decision",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      }
+    ],
+    "indexes": [
+      [
+        "recordId"
+      ]
+    ],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "ReviewRecord",
+        "field": "recordId",
+        "reference": "id",
+        "onDelete": "Cascade"
+      }
+    ]
+  },
+  {
+    "name": "ReviewDecision",
+    "table": "contract_v2_review_decisions",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "recordId",
+        "column": "record_id",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "decision",
+        "column": "decision",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "customerReply",
+        "column": "customer_reply",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "modifyMode",
+        "column": "modify_mode",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "bossConfirmed",
+        "column": "boss_confirmed",
+        "type": "Boolean",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "false"
+      },
+      {
+        "key": "bossConfirmNote",
+        "column": "boss_confirm_note",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "decidedBy",
+        "column": "decided_by",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "decidedAt",
+        "column": "decided_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "ReviewRecord",
+        "field": "recordId",
+        "reference": "id",
+        "onDelete": "Cascade"
+      }
+    ]
+  },
+  {
+    "name": "ImportTask",
+    "table": "contract_v2_import_tasks",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "fileId",
+        "column": "file_id",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "status",
+        "column": "status",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "extractedJson",
+        "column": "extracted_json",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "confidencesJson",
+        "column": "confidences_json",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "matchedCustomerId",
+        "column": "matched_customer_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "duplicateContractId",
+        "column": "duplicate_contract_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "contractId",
+        "column": "contract_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "errorMsg",
+        "column": "error_msg",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdBy",
+        "column": "created_by",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": [
+      {
+        "target": "Customer",
+        "field": "matchedCustomerId",
+        "reference": "id",
+        "onDelete": "RESTRICT"
+      }
+    ]
+  },
+  {
+    "name": "OperationLog",
+    "table": "contract_v2_operation_logs",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "userId",
+        "column": "user_id",
+        "type": "Int",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "action",
+        "column": "action",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "targetType",
+        "column": "target_type",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "targetId",
+        "column": "target_id",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "detailJson",
+        "column": "detail_json",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [
+      [
+        "createdAt"
+      ],
+      [
+        "userId"
+      ]
+    ],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "ContractSettings",
+    "table": "contract_v2_contract_settings",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": false,
+        "default": "1"
+      },
+      {
+        "key": "aiProvider",
+        "column": "ai_provider",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "\"mock\""
+      },
+      {
+        "key": "aiBaseUrl",
+        "column": "ai_base_url",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "aiModel",
+        "column": "ai_model",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "aiApiKeyEncrypted",
+        "column": "ai_api_key_encrypted",
+        "type": "String",
+        "nullable": true,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "confidenceThreshold",
+        "column": "confidence_threshold",
+        "type": "Float",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "bossRemindAmountCents",
+        "column": "boss_remind_amount_cents",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "1000000"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "ContractSequence",
+    "table": "contract_v2_contract_sequences",
+    "fields": [
+      {
+        "key": "year",
+        "column": "year",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "last",
+        "column": "last",
+        "type": "Int",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "0"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "Brand",
+    "table": "contract_v2_brands",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": true,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "createdAt",
+        "column": "created_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  },
+  {
+    "name": "ProductName",
+    "table": "contract_v2_product_names",
+    "fields": [
+      {
+        "key": "id",
+        "column": "id",
+        "type": "Int",
+        "nullable": false,
+        "pk": true,
+        "unique": false,
+        "auto": true,
+        "default": null
+      },
+      {
+        "key": "name",
+        "column": "name",
+        "type": "String",
+        "nullable": false,
+        "pk": false,
+        "unique": true,
+        "auto": false,
+        "default": null
+      },
+      {
+        "key": "lastUsedAt",
+        "column": "last_used_at",
+        "type": "DateTime",
+        "nullable": false,
+        "pk": false,
+        "unique": false,
+        "auto": false,
+        "default": "now()"
+      }
+    ],
+    "indexes": [],
+    "uniques": [],
+    "relations": []
+  }
+]

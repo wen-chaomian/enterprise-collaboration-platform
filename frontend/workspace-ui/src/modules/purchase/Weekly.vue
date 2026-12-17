@@ -1,0 +1,27 @@
+<script setup>
+import {ref,computed,onMounted,onBeforeUnmount} from 'vue'
+const props=defineProps(['client','bridge'])
+const fields={custom_count:'定制件采购数量（笔）',custom_amount:'定制件采购金额（元）',platform_count:'电商平台采购数量（笔）',platform_amount:'电商平台采购金额（元）',issue_count:'物料问题次数（次）',delay_count:'延期交付订单数（单）',change_count:'价格变动物料数量（项）',coordination:'需要协调或配合解决的事项',next_plan:'下周工作重点'}
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai'}).format(new Date())
+const add=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+const monday=s=>add(s,-(new Date(s+'T12:00:00Z').getUTCDay()+6)%7)
+const week=ref(monday(today())),items=ref([]),reporter=ref(''),dirty=ref(false),busy=ref(false),period=ref('week'),error=ref(''),form=ref({})
+const loading=ref(false),ready=ref(false)
+let epoch=0
+const current=computed(()=>items.value.find(r=>r.week===week.value)||{})
+const metrics=computed(()=>{const data=period.value==='week'?[current.value]:items.value.filter(r=>r.submitted_at&&add(r.week,6).slice(0,7)===week.value.slice(0,7)),sum=k=>data.reduce((n,r)=>n+Math.round(Number(r[k]||0)*100),0)/100,m=v=>'¥'+v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});return [['定制件采购',sum('custom_count')+' 笔',m(sum('custom_amount'))],['电商平台采购',sum('platform_count')+' 笔',m(sum('platform_amount'))],['物料问题',sum('issue_count')+' 次',''],['延期交付',sum('delay_count')+' 单',''],['价格变动物料',sum('change_count')+' 项',''],['采购总金额',m(sum('custom_amount')+sum('platform_amount')),'']]})
+function paint(){form.value=Object.fromEntries(Object.keys(fields).map(k=>[k,current.value[k]??'']));dirty.value=false}
+async function load(){if(dirty.value||busy.value)return;const n=++epoch;loading.value=true;ready.value=false;try{const result=await props.client.get('/api/purchase-weekly?week='+week.value);if(n!==epoch||dirty.value)return;items.value=result.items;reporter.value=result.reporter;paint();ready.value=true;error.value=''}catch(e){if(n===epoch)error.value=e.message}finally{if(n===epoch)loading.value=false}}
+function beforeLeave(){return !busy.value&&(!dirty.value||confirm('周报有未保存内容，确定离开？'))}
+async function changeWeek(e){if(!beforeLeave()){e.target.value=week.value;return}dirty.value=false;week.value=monday(e.target.value||today());await load()}
+async function save(submit){if(busy.value||loading.value||!ready.value)return;if(submit&&!confirm('提交后不可修改，确认提交该周周报？'))return;busy.value=true;error.value='';const n=epoch;try{const result=await props.client.post('/api/purchase-weekly',{...form.value,week:week.value,submit});if(n!==epoch)return;items.value=items.value.filter(r=>r.week!==week.value);items.value.push(result);paint();window.PlatformUI?.success(submit?'周报已提交':'草稿已保存')}catch(e){if(n===epoch)error.value=e.message}finally{busy.value=false}}
+function reset(){epoch++;items.value=[];dirty.value=false;week.value=monday(today());paint()}
+function unload(e){if(dirty.value){e.preventDefault();e.returnValue=''}}
+Object.assign(props.bridge,{async refresh(){await load();if(error.value)throw Error(error.value)},isDirty:()=>dirty.value||busy.value,load,beforeLeave,reset})
+onMounted(()=>window.addEventListener('beforeunload',unload));onBeforeUnmount(()=>{window.removeEventListener('beforeunload',unload);reset()})
+</script>
+<template><section class="purchase-weekly" data-vue-module="purchase-weekly">
+<div class="pw-toolbar"><label>汇报周 <input data-week type="date" :max="today()" :value="week" :disabled="busy" @change="changeWeek"></label><b data-range>{{week}} — {{add(week,6)}}</b><span>周一至周日 · 可补交历史周报</span></div>
+<section class="panel pw-panel"><div class="pw-toolbar"><h2>数据看板</h2><button v-for="[key,label] in [['week','本周'],['month','本月']]" :key="key" type="button" :data-period="key" :class="{primary:period===key}" :disabled="busy" @click="period=key">{{label}}</button><span data-dashboard-hint>{{period==='week'?`${week} — ${add(week,6)} · ${current.submitted_at?'已提交':'草稿数据'}`:`${week.slice(0,7)} · 仅统计已提交周报，跨月周按周日归属`}}</span></div><div class="pw-metrics"><div v-for="[label,value,extra] in metrics" :key="label"><span>{{label}}</span><strong>{{value}}</strong><small>{{extra}}</small></div></div></section>
+<section class="panel pw-panel"><div class="pw-toolbar"><h2>填写工作周报</h2><span data-status>填报人：{{reporter}} · {{current.submitted_at?(current.late?'已补交':'已提交')+' · '+current.submitted_at:'草稿'}}</span></div><form novalidate @input="dirty=true" @submit.prevent="save(true)"><div class="pw-form"><label v-for="(label,key) in fields" :key="key" :class="{'pw-wide':['coordination','next_plan'].includes(key)}">{{label}} *<textarea v-if="['coordination','next_plan'].includes(key)" :name="key" v-model="form[key]" maxlength="5000" rows="4" :placeholder="key==='coordination'?'无则填写“无”':'简述下周重点任务'" :disabled="busy||loading||!ready||!!current.submitted_at"/><input v-else :name="key" type="number" :value="form[key]" @input="form[key]=$event.target.value" min="0" max="999999999999" :step="key.endsWith('amount')?'0.01':'1'" inputmode="decimal" :disabled="busy||loading||!ready||!!current.submitted_at"></label></div><p class="pw-note">数量填非负整数；金额含税，最多两位小数。草稿允许留空，提交后不可修改。</p><p data-error class="error" role="status">{{error}}</p><div class="pw-actions" :hidden="!!current.submitted_at"><button type="button" data-draft :disabled="busy||loading||!ready" @click="save(false)">保存草稿</button><button type="submit" class="primary" :disabled="busy||loading||!ready">提交周报</button></div></form></section>
+</section></template>

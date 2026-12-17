@@ -1,0 +1,34 @@
+/* Shared logged-in workspace spacing. Do not target login or dialog headers. */
+.workspace-edge-toggle{position:fixed!important;left:var(--sidebar-edge)!important;top:50%!important;transform:translateY(-50%);z-index:45;width:24px!important;height:48px!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid #dce3ed!important;border-radius:8px!important;background:#fff!important;color:#46617e!important;box-shadow:0 2px 8px #20345012;font:24px/1 system-ui!important;display:grid!important;place-items:center;cursor:pointer}
+.workspace-edge-toggle:hover{background:#edf4ff!important;color:#1769e0!important}
+#workspace>main>.top{height:0;margin:0;padding:0}
+.shell>main,#appView>main.workspace-main,#appView>main,#workspace>main{padding-top:18px}
+.shell>main>header,#appView>main>.workspace-header,#appView>main>header{margin-bottom:14px;gap:12px;align-items:center}
+.shell>main>header h1,#appView>main>header h1,#workspace>main>.title h1{margin:0;line-height:1.4}
+.shell>main>header>div>p,#appView>main>.workspace-header>div>p,#appView>main>.workspace-header .eyebrow,#appView>main>header>div>p{display:none}
+#workspace>main>.title{margin:0 0 14px}
+#workspace>main>#error:empty,#appView>main>#pageMessage:empty{display:none}
+#workspace #summary{margin:14px 0}
+.shell>main>.stats,#appView>main>.stats{margin-bottom:14px}
+.shell main .offline-hero{padding:0;margin-bottom:14px;gap:12px}
+.shell main .offline-summary{margin-bottom:14px}
+.shell main .return-heading,.workspace-main .return-heading{margin-bottom:14px}
+.shell main .return-stats,.workspace-main .return-stats{margin-bottom:14px}
+@media(max-width:760px){
+ .workspace-edge-toggle{position:relative!important;float:right;left:auto!important;top:auto!important;transform:none;width:36px!important;height:36px!important;margin:0 0 6px 8px!important;font-size:20px!important}
+ #workspace>main>.top{height:auto}
+ .shell>main>header,#appView>main>header,#workspace>main>.title{min-height:36px}
+}
+
+/* List filters size to the selected label; exclude editors and dialog fields. */
+:is(.cloud-toolbar,.offline-tools,.billing-tools,.return-tools,.filterbar,
+    .fo-filters,.task-filters,.rp-filters,.knowledge-categories,
+    #paymentSection .filters,.unit-filters,.boss-panel #filters) select,
+.toolbar>#userRoleFilter{
+ field-sizing:content!important;width:auto!important;min-width:0!important;max-width:none!important;
+ flex:0 0 auto!important;padding-left:10px!important;padding-right:10px!important;
+}
+#paymentSection .payment-date-filter{flex:0 0 auto;min-width:0}
+.unit-filters{display:flex;flex-wrap:wrap}
+.unit-filters>#supplierExtraFilters{width:auto;flex:0 1 auto}
+.unit-filters>#unitSearch{width:220px;flex:0 1 220px;min-width:160px}

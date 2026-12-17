@@ -1,0 +1,70 @@
+<script setup>
+import {closeChoice} from '../../components/choice-menu.js'
+import {ref,computed,watch} from 'vue'
+import ElDialog from 'element-plus/es/components/dialog/index.mjs'
+import ManagedChoice from '../../components/ManagedChoice.vue'
+const props=defineProps(['client','bridge','role','route','userId'])
+const scopes={purchase:'采购端',finance:'财务端',service:'客服端',repair:'维修端',cashier:'出纳端',research:'研发端',tax:'财税端'}
+const fields={duties:[['name','事项名称'],['content','工作内容',true],['schedule','执行时间']],contacts:[['problem','问题'],['description','描述',true],['contact','对接人']]}
+const kind=ref('duties'),scope=ref(props.role==='admin'?'purchase':props.role),state=ref({items:[],options:[],version:0,canEdit:false}),draft=ref(null),removed=ref([]),page=ref(1),query=ref(''),mine=ref('all'),sort=ref(null),busy=ref(false),error=ref(''),editor=ref(null),original=ref(''),readOnly=ref(false),dialogError=ref('')
+let epoch=0,drag=null
+const clone=x=>JSON.parse(JSON.stringify(x))
+const dialogDirty=computed(()=>editor.value&&!readOnly.value&&JSON.stringify(editor.value)!==original.value)
+const isDirty=()=>!!draft.value||!!dialogDirty.value
+const filtered=computed(()=>{
+ let rows=(draft.value||state.value.items).map((r,i)=>({...r,number:i+1}));const q=query.value.toLowerCase()
+ if(kind.value==='processes'){
+ rows=rows.filter(r=>(mine.value!=='mine'||String(r.creator_id)===String(props.userId()))&&[r.name,r.usage,...r.steps.flatMap(s=>[s.title,s.content])].join(' ').toLowerCase().includes(q))
+ if(sort.value){const {key,dir}=sort.value;rows.sort((a,b)=>key==='updated_at'?(dir==='desc'?b:a).updated_at.localeCompare((dir==='desc'?a:b).updated_at):String(a[key]).localeCompare(String(b[key]),'zh'))}
+ }else rows=rows.filter(r=>fields[kind.value].some(([k])=>String(k==='contact'?state.value.options.find(x=>x.id===r[k])?.name||'':r[k]||'').toLowerCase().includes(q)))
+ return rows
+})
+const pages=computed(()=>Math.max(1,Math.ceil(filtered.value.length/100)))
+const rows=computed(()=>filtered.value.slice((page.value-1)*100,page.value*100))
+watch(pages,n=>{page.value=Math.min(page.value,n)})
+function beforeLeave(){return !busy.value&&(!isDirty()||confirm('有未保存的内容，确定放弃修改？'))}
+function reset(){epoch++;draft.value=null;removed.value=[];editor.value=null;state.value={items:[],options:[],version:0,canEdit:false};error.value='';closeChoice()}
+async function load(route){if(draft.value)return;if(route){kind.value=route.kind;scope.value=route.scope}const n=++epoch;error.value='';try{const result=await props.client.get('/api/job-guides?'+new URLSearchParams({scope:scope.value,kind:kind.value}));if(n===epoch)state.value=result}catch(e){if(n===epoch){state.value={items:[],options:[],version:0,canEdit:false};error.value=e.message}}}
+async function switchKind(next){if(next===kind.value||!beforeLeave())return;draft.value=null;editor.value=null;kind.value=next;page.value=1;props.route({kind:next,scope:scope.value});await load()}
+async function switchScope(event){const next=event.target.value;if(!beforeLeave()){event.target.value=scope.value;return}draft.value=null;editor.value=null;scope.value=next;page.value=1;props.route({kind:kind.value,scope:next});await load()}
+const post=body=>props.client.post('/api/job-guides',{...body,scope:scope.value,kind:kind.value})
+function move(id,delta){const i=draft.value.findIndex(x=>x.id===id),j=i+delta;if(j<0||j>=draft.value.length)return;[draft.value[i],draft.value[j]]=[draft.value[j],draft.value[i]]}
+function drop(id){if(!drag||query.value||drag===id)return;const item=draft.value.splice(draft.value.findIndex(x=>x.id===drag),1)[0];draft.value.splice(draft.value.findIndex(x=>x.id===id),0,item);drag=null}
+function change(id,key,value){draft.value.find(x=>x.id===id)[key]=value}
+function removeRow(id){if(!confirm('删除这条记录？保存修改后生效。'))return;removed.value.push(id);draft.value=draft.value.filter(x=>x.id!==id)}
+async function save(){if(busy.value)return;busy.value=true;try{await post({version:state.value.version,changes:[...draft.value,...removed.value.map(id=>({id,delete:true}))],order:draft.value.map(x=>x.id)});draft.value=null;removed.value=[];await load()}catch(e){error.value=e.message}finally{busy.value=false}}
+function cancel(){if(!beforeLeave())return;draft.value=null;removed.value=[];load()}
+function edit(row,view=false){readOnly.value=view;editor.value=clone(row||(kind.value==='processes'?{name:'',usage:'',steps:[{title:'',content:''}]}:Object.fromEntries(fields[kind.value].map(([k])=>[k,'']))));original.value=JSON.stringify(editor.value);dialogError.value=''}
+function closeEditor(done){if(busy.value||dialogDirty.value&&!confirm('有未保存内容，确定关闭？'))return false;editor.value=null;closeChoice();if(typeof done==='function')done();return true}
+async function submit(){if(busy.value||readOnly.value)return;busy.value=true;try{const result=await post(editor.value);editor.value=null;if(draft.value){draft.value.push(result.items[0]);state.value.items.push(result.items[0]);if(result.version===state.value.version+1)state.value.version=result.version}else await load()}catch(e){dialogError.value=e.message}finally{busy.value=false}}
+async function removeProcess(){if(busy.value||!confirm('确认删除这条流程？'))return;busy.value=true;try{await post({id:editor.value.id,version:editor.value.version,delete:true});editor.value=null;await load()}catch(e){dialogError.value=e.message}finally{busy.value=false}}
+async function manage(_,opt,done,remove){let name=opt?.name||'';if(remove){if(!confirm('删除这个对接人选项？已有记录仍保留。'))return}else{name=prompt(opt?'修改对接人':'新增对接人',name);if(name===null)return}try{const result=await props.client.post('/api/job-guides/contacts',{scope:scope.value,kind:kind.value,id:opt?.id,name,delete:remove});if(opt){const i=state.value.options.findIndex(x=>x.id===opt.id);state.value.options[i]=remove?{...opt,deleted:1}:result}else state.value.options.push(result);done()}catch(e){if(editor.value)dialogError.value=e.message;else error.value=e.message}}
+function sortBy(key){sort.value=sort.value?.key!==key?{key,dir:'desc'}:key==='updated_at'&&sort.value.dir==='desc'?{key,dir:'asc'}:null;page.value=1}
+function moveStep(i,d){const j=i+d;[editor.value.steps[i],editor.value.steps[j]]=[editor.value.steps[j],editor.value.steps[i]]}
+Object.assign(props.bridge,{async refresh(){await load();if(error.value)throw Error(error.value)},load,reset,beforeLeave,isDirty,editing:()=>!!draft.value})
+</script>
+<template>
+<section data-vue-module="guides">
+ <div class="jg-heading"><h1>岗位工作指引</h1><select v-if="role==='admin'" data-scope aria-label="选择端" :value="scope" @change="switchScope"><option v-for="(label,key) in scopes" :value="key" :key="key">{{label}}</option></select></div>
+ <div class="jg-tabs"><button v-for="(label,key) in {duties:'岗位工作指引',contacts:'问题对接清单',processes:'操作流程与标准'}" :key="key" :data-kind="key" :class="{selected:kind===key}" @click="switchKind(key)">{{label}}</button></div>
+ <div class="jg-toolbar"><input v-model="query" data-search placeholder="搜索清单内容" aria-label="搜索清单内容" @input="page=1"><div data-tools>
+ <template v-if="kind==='processes'"><select v-model="mine" data-mine aria-label="流程范围" @change="page=1"><option value="all">全部</option><option value="mine">我创建的</option></select><button data-create class="jg-primary" @click="edit()">＋ 创建流程</button></template>
+ <template v-else><template v-if="draft"><button data-save class="jg-primary" :disabled="busy" @click="save">保存修改</button><button data-cancel :disabled="busy" @click="cancel">取消</button></template><button v-else-if="state.canEdit" data-edit @click="draft=clone(state.items);removed=[]">编辑表格</button><button data-add class="jg-primary" :disabled="busy" @click="edit()">＋ 新增{{kind==='duties'?'事项':'问题'}}</button></template>
+ </div></div><p data-message role="status">{{error}}</p>
+ <section data-table-host><div class="vue-guide-scroll"><table data-vue-owned data-pagination="server" :class="{'jg-process-table':kind==='processes'}">
+ <colgroup v-if="kind==='processes'"><col style="width:64px"><col><col style="width:80px"><col style="width:160px"><col style="width:190px"><col style="width:130px"></colgroup>
+ <thead><tr v-if="kind==='processes'"><th>编号</th><th v-for="[key,label] in [['name','流程名称'],['steps','步骤数'],['creator','创建人'],['updated_at','更新时间']]" :key="key"><button v-if="key!=='steps'" :data-sort="key" class="vue-guide-sort" :class="{selected:sort?.key===key}" @click="sortBy(key)">{{label}} {{key==='updated_at'?'↑↓':'↓'}}</button><template v-else>{{label}}</template></th><th>操作</th></tr><tr v-else><th v-if="kind==='duties'" data-field="number">编号</th><th v-for="[key,label] in fields[kind]" :key="key" :data-field="key">{{label}}</th></tr></thead>
+ <tbody><tr v-for="(row,index) in rows" :key="row.id" :data-id="row.id" @dragover="drag&&!query&&$event.preventDefault()" @drop.prevent="drop(row.id)">
+ <template v-if="kind==='processes'"><td>{{(page-1)*100+index+1}}</td><td><b>{{row.name}}</b><div>{{row.usage}}</div></td><td>{{row.steps.length}}步</td><td>{{row.creator}}</td><td>{{row.updated_at}}</td><td><button :data-view="row.id" @click="edit(row,true)">查看</button><button v-if="state.canEdit" :data-edit="row.id" @click="edit(row)">编辑</button></td></template>
+ <template v-else><td v-if="kind==='duties'" class="jg-number" :draggable="!!draft&&!query" @dragstart="drag=row.id;$event.dataTransfer.setData('text/plain',row.id)" @dragend="drag=null">{{String(row.number).padStart(2,'0')}}<div v-if="draft" class="jg-move"><button data-move="-1" aria-label="上移" :disabled="busy||row.number===1" @click="move(row.id,-1)">↑</button><button data-move="1" aria-label="下移" :disabled="busy||row.number===draft.length" @click="move(row.id,1)">↓</button></div></td>
+ <td v-for="([key,label,multi],i) in fields[kind]" :key="key" :data-field="key"><template v-if="draft"><ManagedChoice v-if="key==='contact'" :field="{key,label,manage:true,canEdit:state.canEdit}" :model-value="row[key]" :options="state.options" :disabled="busy" @update:model-value="change(row.id,key,$event)" @manage="manage"/><textarea v-else-if="multi" :data-field="key" :aria-label="label" :value="row[key]" maxlength="5000" rows="3" :disabled="busy" @input="change(row.id,key,$event.target.value)"/><input v-else :data-field="key" :aria-label="label" :value="row[key]" maxlength="5000" :disabled="busy" @input="change(row.id,key,$event.target.value)"><button v-if="i===fields[kind].length-1" class="jg-delete" :disabled="busy" @click="removeRow(row.id)">删除</button></template><template v-else>{{key==='contact'?(state.options.find(x=>x.id===row[key])?.name||'—'):(row[key]||'—')}}</template></td></template>
+ </tr><tr v-if="!rows.length"><td :colspan="kind==='processes'?6:kind==='duties'?4:3" class="jg-empty">暂无记录</td></tr></tbody>
+ </table></div><div class="pager"><span>共 {{filtered.length}} 条 · 第 {{page}} / {{pages}} 页</span><button data-prev :disabled="page===1" @click="page--">上一页</button><button data-next :disabled="page===pages" @click="page++">下一页</button></div></section>
+ <ElDialog :model-value="!!editor" :title="kind==='processes'?(readOnly?'查看流程':editor?.id?'编辑流程':'创建流程'):(kind==='duties'?'新增岗位工作事项':'新增问题对接记录')" class="workspace-vue-dialog guide-vue-dialog" :class="{'guide-vue-process':kind==='processes','guide-vue-read':readOnly}" :width="kind==='processes'?'800px':'640px'" append-to-body destroy-on-close :close-on-click-modal="false" :before-close="closeEditor">
+ <form v-if="editor" id="vue-guide-form" @submit.prevent="submit"><div class="vue-form-grid">
+ <template v-if="kind==='processes'"><label class="wide vue-guide-field"><span>流程名称{{readOnly?'':' *'}}</span><input name="name" v-model="editor.name" required maxlength="200" :readonly="readOnly" :disabled="busy"></label><label class="wide vue-guide-field"><span>适用情况</span><textarea name="usage" v-model="editor.usage" maxlength="5000" rows="2" :readonly="readOnly" :disabled="busy"/></label><b class="wide">操作步骤</b><div class="wide vue-guide-steps"><table data-vue-owned><thead><tr><th>编号</th><th>操作步骤</th><th>操作内容与要求</th><th v-if="!readOnly">操作</th></tr></thead><tbody data-steps><tr v-for="(step,i) in editor.steps" :key="i"><td>{{String(i+1).padStart(2,'0')}}</td><td><input v-model="step.title" :data-title="i" aria-label="操作步骤" placeholder="步骤名称" required maxlength="200" :readonly="readOnly" :disabled="busy"></td><td><textarea v-model="step.content" :data-content="i" aria-label="操作内容与要求" placeholder="具体操作与要求" required maxlength="10000" rows="2" :readonly="readOnly" :disabled="busy"/></td><td v-if="!readOnly"><div class="vue-guide-step-actions"><button type="button" :data-up="i" aria-label="上移步骤" :disabled="busy||i===0" @click="moveStep(i,-1)">↑</button><button type="button" :data-down="i" aria-label="下移步骤" :disabled="busy||i===editor.steps.length-1" @click="moveStep(i,1)">↓</button><button type="button" :data-remove="i" aria-label="删除步骤" :disabled="busy||editor.steps.length===1" @click="editor.steps.splice(i,1)">×</button></div></td></tr></tbody></table></div><button v-if="!readOnly" type="button" data-add-step :disabled="busy" @click="editor.steps.push({title:'',content:''})">＋ 添加步骤</button></template>
+ <template v-else><label v-for="([key,label,multi],i) in fields[kind]" :key="key" class="wide">{{label}}{{i===0?' *':''}}<ManagedChoice v-if="key==='contact'" :field="{key,label,manage:true,canEdit:state.canEdit}" v-model="editor[key]" :options="state.options" :disabled="busy" @manage="manage"/><textarea v-else-if="multi" v-model="editor[key]" :data-field="key" maxlength="5000" :disabled="busy"/><input v-else v-model="editor[key]" :data-field="key" :required="i===0" maxlength="5000" :disabled="busy"></label></template>
+ </div><p role="status">{{dialogError}}</p></form><template #footer><footer v-if="editor"><button v-if="kind==='processes'&&editor.id&&!readOnly" data-delete type="button" :disabled="busy" @click="removeProcess">删除流程</button><button type="button" data-close :disabled="busy" @click="closeEditor()">{{readOnly?'关闭':'取消'}}</button><button v-if="!readOnly" type="submit" form="vue-guide-form" class="primary" :disabled="busy">{{kind==='processes'?'保存流程':'保存'}}</button></footer></template>
+ </ElDialog>
+</section>
+</template>

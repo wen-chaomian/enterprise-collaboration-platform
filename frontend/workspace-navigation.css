@@ -1,0 +1,65 @@
+/* Business workspace menus follow the customer-service menu. */
+.uniform-workspace-nav aside nav button,
+.uniform-workspace-nav aside nav a{
+ box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+ font-size:15px;line-height:21px;font-weight:400;letter-spacing:normal;
+ border:0;border-radius:11px;color:#667085;background:transparent;text-decoration:none;
+}
+.uniform-workspace-nav aside nav :is(.active,.on,.selected,[aria-current="page"]){
+ background:#edf4ff!important;color:#1769e0!important;font-weight:650;
+}
+.uniform-workspace-nav aside nav button:hover,.uniform-workspace-nav aside nav a:hover{background:#f4f7fc;color:#1769e0}
+@media(min-width:1001px){
+ .uniform-workspace-nav aside nav{display:flex;flex-direction:column;gap:0;padding:0}
+ .uniform-workspace-nav aside nav button,.uniform-workspace-nav aside nav a{
+  display:block;width:100%;min-height:45px;padding:12px 16px;margin:0 0 8px;text-align:left;white-space:normal;
+ }
+ .uniform-workspace-nav aside nav button svg,.uniform-workspace-nav aside nav a svg{display:none}
+}
+/* Match the service workspace identity block, including the icon and typography. */
+@media(min-width:1001px){
+ .uniform-workspace-nav aside :is(#brand,.brand,.workspace-brand){
+  display:flex;align-items:center;gap:12px;padding:0 8px 30px;margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  font-size:18px;line-height:normal;font-weight:700;letter-spacing:normal;min-width:0;
+ }
+ .uniform-workspace-nav aside :is(#brand,.brand,.workspace-brand)>:first-child{
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;
+  padding:0;margin:0;border:0;border-radius:12px;background:linear-gradient(145deg,#145ecc,#3e8bf4);
+  color:#fff;font-size:18px;line-height:normal;font-weight:400;letter-spacing:normal;
+ }
+ .uniform-workspace-nav aside :is(#brand,.brand,.workspace-brand)>:last-child{
+  min-width:0;font-size:18px;line-height:normal;font-weight:700;letter-spacing:normal;
+ }
+ .uniform-workspace-nav aside :is(#brand,.brand,.workspace-brand) b{font:inherit}
+ .uniform-workspace-nav aside :is(#brand,.brand,.workspace-brand) small{
+  display:block;color:#8a94a6;font-size:12px;line-height:normal;font-weight:700;
+  margin:5px 0 0;padding:0;letter-spacing:normal;
+ }
+ .uniform-workspace-nav .workspace-sidebar .nav-caption{display:none}
+ .uniform-workspace-nav #app>aside{gap:0}
+}
+
+/* Shared footer: log entry, divider, avatar/account row, password below. */
+@media(min-width:1001px){
+ body.uniform-account-footer aside :is(.payment-account,.workspace-account,.account,.user){display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;column-gap:9px;row-gap:8px;margin-top:auto;padding:20px 0 0;border-top:1px solid #e2e8f0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#223550}
+ body.uniform-account-footer aside .update-log-entry{margin-top:auto;margin-bottom:0;padding:14px 0 8px}
+ body.uniform-account-footer aside .update-log-entry:not([hidden])+:is(.payment-account,.workspace-account,.account,.user){margin-top:0}
+ body.uniform-account-footer aside .update-log-entry button{min-height:0;padding:10px 12px;gap:9px;font-size:14px;font-weight:400;line-height:normal;color:#536883}
+ body.uniform-account-footer aside .update-log-icon{font-size:19px;line-height:1}
+ body.uniform-account-footer aside .payment-account-row{display:contents}
+ body.uniform-account-footer aside :is(.payment-avatar,.account-avatar){display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf3ff;color:#2563eb;font-size:14px;font-weight:400}
+ body.uniform-account-footer aside :is(.payment-account,.workspace-account,.account,.user) b{font-size:14px;font-weight:700;line-height:1.5}
+ body.uniform-account-footer aside :is(.payment-account,.workspace-account,.account,.user) :is(small,.small){display:block;margin-top:3px;color:#8492a8;font-size:12px;line-height:1.5;font-weight:400}
+ body.uniform-account-footer aside :is(#logout,#logoutBtn,.user>.link){display:block;width:auto;text-align:right;border:0;background:transparent;color:#687a90;font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:0;padding:5px 0!important;margin:0;cursor:pointer;white-space:nowrap}
+ body.uniform-account-footer aside :is(.payment-account,.workspace-account,.account,.user)>.account-password-button{grid-column:2/-1;display:block;width:auto;text-align:left;margin:0;padding:9px 0;min-height:0;font-size:14px;line-height:1.5;font-weight:400;border:0;background:transparent;color:#2563eb}
+}
+
+/* Navigation feedback is shared by native and dynamically mounted modules. */
+body.uniform-account-footer aside nav :is(button,a){cursor:pointer}
+body.uniform-account-footer aside nav :is(button,a):not(:disabled):hover{
+ background:#edf4ff!important;color:#1769e0!important;
+}
+body.uniform-account-footer aside nav :is(button,a):focus-visible{
+ outline:2px solid #2563eb;outline-offset:2px;
+}

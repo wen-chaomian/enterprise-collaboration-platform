@@ -1,0 +1,42 @@
+.task-toolbar{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.task-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1}
+.task-filters select,.task-filters input{height:42px;box-sizing:border-box}
+.task-filters select{width:160px}.task-filters input{width:300px;max-width:100%}
+#taskSection table th,#taskSection table td{border-right:1px solid #e7edf5}
+#taskSection table th:last-child,#taskSection table td:last-child{border-right:0}
+#taskSection .task-row td{white-space:pre-wrap;min-width:110px;max-width:320px;overflow-wrap:anywhere;vertical-align:top}
+.task-row.is-active{background:#f0f6ff}
+.task-row-actions{min-height:26px;display:flex;gap:12px;white-space:nowrap}
+.task-row-actions button{visibility:hidden;opacity:0;pointer-events:none;border:0;background:transparent;padding:0;line-height:26px;color:#2264bf}
+.task-row.is-active .task-row-actions button{visibility:visible;opacity:1;pointer-events:auto}
+@media(max-width:640px){.task-filters input{width:100%}}
+.task-modal{z-index:1100}.task-modal~.task-modal{z-index:1101}
+.task-modal .dialog{max-height:90vh}.task-modal form{max-height:75vh;overflow:auto;padding:24px}
+.task-modal .formGrid{gap:18px 20px;align-items:start}
+.task-modal .formGrid label,.task-choice{display:grid;gap:8px;align-content:start;min-width:0}
+.task-modal .formGrid input,.task-choice>[data-trigger]{height:42px;min-height:42px;width:100%;box-sizing:border-box}
+.task-modal textarea{width:100%;min-height:96px;box-sizing:border-box;resize:vertical}
+.task-choice>[data-trigger]{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:#22334f;padding:10px;border:1px solid #d5dfed;background:#fff}
+.task-choice [data-selected]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-chevron{width:7px;height:7px;flex:0 0 7px;border-right:1.5px solid #64758c;border-bottom:1.5px solid #64758c;transform:rotate(45deg);margin:-4px 4px 0 0}
+.task-choice>[data-trigger][aria-expanded=true] .task-chevron{transform:rotate(225deg);margin-top:4px}
+.task-options{position:fixed;z-index:1110;border:1px solid #dce3ed;border-radius:7px;background:#fff;padding:4px;box-shadow:0 6px 18px #17203316;overflow:auto;overscroll-behavior:contain}
+.task-options>[data-add]{width:100%;text-align:left;border:0;border-radius:4px;padding:9px 10px;background:transparent;color:#2264bf}
+.task-options>[data-add]:hover,.task-option:hover{background:#f0f5fc}
+.task-options p{margin:8px 10px;color:#8290a6}
+.task-option{display:flex;align-items:center;border-radius:4px;min-height:38px}
+.task-option>[data-pick]{flex:1;text-align:left;color:#22334f;border:0;border-radius:0;background:transparent;padding:9px 10px;min-width:0;overflow-wrap:anywhere}
+.task-option>span{visibility:hidden;display:flex;align-items:center;padding-right:4px;gap:2px;flex-shrink:0}
+.task-option:hover>span,.task-option:focus-within>span{visibility:visible}
+.task-option>span button{border:0;background:transparent;padding:3px 6px;border-radius:4px;font-size:16px;color:#718198}
+.task-option>span button:hover{background:#e2eaf5;color:#2264bf}.task-option [data-option-delete]:hover{color:#c43b32}
+@media(hover:none){.task-option>span{visibility:visible}}
+
+#taskSection .task-row-actions [data-delete]{color:#d43838}
+.finance-grid-toolbar{display:flex;gap:8px;align-items:center}
+.finance-grid-editing tbody td{vertical-align:top!important}
+.finance-grid-editing tbody textarea,.finance-grid-editing tbody select{display:block;width:100%;min-width:100px;box-sizing:border-box;border:1px solid #dbe4ef;border-radius:4px;background:#fff;padding:7px;font:inherit;color:inherit;margin:0;resize:vertical;min-height:40px}
+.finance-grid-editing tbody textarea:focus,.finance-grid-editing tbody select:focus{outline:2px solid #90baff;outline-offset:-1px}
+.finance-grid-editing .grid-delete{display:block;border:0;background:none;color:#d43838;padding:4px 0;margin-top:6px}
+.grid-choice-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.grid-choice-tools button{border:0;background:none;color:#2264bf;padding:2px;font-size:12px}
+.weekly-sequence{color:#7b8799;white-space:nowrap!important}
